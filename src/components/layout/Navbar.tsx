@@ -19,6 +19,7 @@ import * as m from "framer-motion/m";
 import Container from "@/components/ui/Container";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import GradientButton from "@/components/ui/GradientButton";
+import InstallApp from "@/components/ui/InstallApp";
 import { socials } from "@/data/socials";
 
 const navLinks = [
@@ -220,6 +221,8 @@ export default function Navbar() {
                                         </Link>
                                     );
                                 })}
+
+                                <InstallApp variant="menu" />
                             </div>
 
                             <div className="mt-2 flex items-center justify-between gap-3 border-t border-[var(--border)] px-1 pt-3">

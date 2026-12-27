@@ -7,6 +7,7 @@ import GSAPProvider from "@/components/providers/GSAPProvider";
 import MotionProvider from "@/components/providers/MotionProvider";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import ParallaxBackground from "@/components/ui/ParallaxBackground";
+import { installPromptScript } from "@/lib/installPrompt";
 import { site } from "@/lib/site";
 import { splashSeenScript } from "@/lib/splash";
 
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  appleWebApp: { capable: true, title: site.name },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -94,6 +96,7 @@ export default function RootLayout({
       >
         {/* Runs before the first paint, so a returning visitor never sees the splash flash */}
         <script dangerouslySetInnerHTML={{ __html: splashSeenScript }} />
+        <script dangerouslySetInnerHTML={{ __html: installPromptScript }} />
         <ThemeProvider>
           <MotionProvider>
             <SmoothScrollProvider>
