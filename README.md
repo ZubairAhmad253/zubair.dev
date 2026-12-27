@@ -45,8 +45,8 @@ is verified in Resend.
 | `/services` and `/services/[slug]` | 6 services, process, detail pages |
 | `/projects` and `/projects/[slug]` | Projects, case studies, before / after, detail pages |
 | `/case-studies/[slug]` | Case study detail pages |
-| `/contact` | Project form (opens a pre-filled Gmail / WhatsApp message), FAQ |
-| `/cv` | Printable CV — "Download PDF" uses the browser's print to PDF |
+| `/contact` | Project form (email or WhatsApp), FAQ |
+| `/cv` | CV page with a downloadable PDF (`npm run cv:pdf` regenerates it) |
 
 ## Editing content
 
@@ -59,9 +59,19 @@ Most text lives in `src/data`, so updates rarely need component changes:
 | `src/data/caseStudies.ts` | Case studies |
 | `src/data/experience.ts` | Work experience |
 | `src/data/skills.ts` | Skill groups |
-| `src/lib/site.ts` | Name, role, site URL, description and social links used for SEO |
+| `src/data/cv.ts` | CV page and PDF |
+| `src/lib/site.ts` | Name, role, email, phone, site URL, description and social links |
 
 Project screenshots are in `public/images/projects` (WebP).
+
+## Code structure
+
+| Folder | What is inside |
+| --- | --- |
+| `src/components/ui` | Reusable building blocks: `Card`, `RainbowPanel`, `IconBox`, `Chip`, `Label`, `InfoRow`, `GradientButton`, `Marquee`... |
+| `src/components/sections` | Page sections built from them (`hero/` holds the three hero slides) |
+| `src/components/layout` | Navbar, footer and `PageShell`, the frame of every page |
+| `src/lib/animations` | GSAP effects, switched on with `data-gsap-*`, `data-parallax`, `data-tilt`... attributes |
 
 ## SEO
 

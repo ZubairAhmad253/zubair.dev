@@ -5,10 +5,8 @@ import { services } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const now = new Date();
     const page = (path: string, priority: number) => ({
         url: `${site.url}${path}`,
-        lastModified: now,
         changeFrequency: "monthly" as const,
         priority,
     });

@@ -51,7 +51,7 @@ export default function FAQ() {
                         />
 
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                            <GradientButton href="/contact">Ask a Question</GradientButton>
+                            <GradientButton href="/contact#message">Ask a Question</GradientButton>
                         </div>
                     </div>
 

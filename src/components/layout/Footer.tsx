@@ -3,6 +3,7 @@ import { Mail, MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { services } from "@/data/services";
 import { gmailLink, whatsappLink } from "@/lib/site";
 
 const footerLinks = [
@@ -12,16 +13,6 @@ const footerLinks = [
     { label: "Projects", href: "/projects" },
     { label: "Contact", href: "/contact" },
     { label: "My CV", href: "/cv" },
-];
-
-const services = [
-    "Full Stack Web Apps",
-    "APIs with Node.js & Express",
-    "Portfolio Websites",
-    "Business Websites",
-    "SaaS Landing Pages",
-    "Frontend Animation",
-    "Website Redesign",
 ];
 
 export default function Footer() {
@@ -81,9 +72,13 @@ export default function Footer() {
 
                         <div className="mt-5 grid gap-3">
                             {services.map((service) => (
-                                <p key={service} className="text-sm text-[var(--muted)]">
-                                    {service}
-                                </p>
+                                <Link
+                                    key={service.slug}
+                                    href={`/services/${service.slug}`}
+                                    className="text-sm text-[var(--muted)] transition hover:text-[var(--text)]"
+                                >
+                                    {service.title}
+                                </Link>
                             ))}
                         </div>
                     </div>

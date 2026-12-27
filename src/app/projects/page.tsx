@@ -16,8 +16,7 @@ import { shortTitle, twoDigits } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
     title: "Projects",
-    description:
-        "Selected projects by Zubair Ahmad: Alright Tech, BadrGo, Bloom Cypher, Y.E.L Landscaping, Photo to Video and Nexora — company websites, platforms and templates, with case studies.",
+    description: `${projects.length} projects by Zubair Ahmad, Full Stack Developer: company websites, web apps, an AI video maker and a real estate platform with an admin panel — with case studies.`,
     path: "/projects",
 });
 
