@@ -98,11 +98,11 @@ export default function ContactPage() {
                                 className="grid gap-4 rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)]"
                             >
                                 <div className="flex items-center gap-3">
-                                    <MapPin className="h-5 w-5 shrink-0 text-cyan-400" />
+                                    <MapPin className="h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-400" />
                                     <span className="text-sm text-[var(--muted)]">Based in Doha, Qatar</span>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <Clock className="h-5 w-5 shrink-0 text-fuchsia-400" />
+                                    <Clock className="h-5 w-5 shrink-0 text-fuchsia-600 dark:text-fuchsia-400" />
                                     <span className="text-sm text-[var(--muted)]">Replies by email or WhatsApp</span>
                                 </div>
                                 <div className="flex items-center gap-3">

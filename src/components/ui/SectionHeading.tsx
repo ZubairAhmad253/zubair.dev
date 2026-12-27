@@ -48,7 +48,7 @@ export default function SectionHeading({
             </h2>
 
             {description && (
-                <p data-parallax="0.25" className="mt-5 text-base leading-8 text-[var(--muted)] sm:text-lg">
+                <p data-parallax="0.08" className="mt-5 text-base leading-8 text-[var(--muted)] sm:text-lg">
                     {description}
                 </p>
             )}

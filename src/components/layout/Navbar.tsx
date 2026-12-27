@@ -89,7 +89,8 @@ export default function Navbar() {
         <header
             className={[
                 "sticky top-0 z-[80] w-full pt-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:pt-4 print:hidden",
-                hidden && !open ? "-translate-y-[130%]" : "translate-y-0",
+                // No transform while visible: it would confine the menu backdrop to the header
+                hidden && !open ? "-translate-y-[130%]" : "",
             ].join(" ")}
         >
             <AnimatePresence>

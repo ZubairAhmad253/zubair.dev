@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` follows the theme toggle, not the system setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --surface: #ffffff;
@@ -505,7 +508,6 @@ section {
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid #8b5cf6;
   outline-offset: 3px;
-  border-radius: 12px;
 }
 
 /* 3D tilt cards keep their children crisp */

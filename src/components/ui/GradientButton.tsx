@@ -26,10 +26,9 @@ export default function GradientButton({
     const magnet = magnetic ? { "data-magnetic": "" } : {};
 
     const classes = cn(
-        "group relative inline-flex min-h-12 min-w-[164px] items-center justify-center overflow-hidden rounded-full px-6 py-3.5 text-center text-sm font-semibold leading-none transition-all duration-300 active:scale-[0.96] sm:px-7",
-        "focus:outline-none focus:ring-2 focus:ring-cyan-400/40 focus:ring-offset-2 focus:ring-offset-[var(--background)]",
+        "group relative inline-flex min-h-12 min-w-[164px] items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-center text-sm font-semibold leading-none transition-all duration-300 active:scale-[0.96] sm:px-7",
         variant === "primary" &&
-        "rainbow-bg text-white shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:scale-[1.02]",
+        "rainbow-bg text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.35)] shadow-[var(--shadow-glow)] hover:-translate-y-0.5 hover:scale-[1.02]",
         variant === "secondary" &&
         "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-soft)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-glow)]",
         variant === "ghost" &&

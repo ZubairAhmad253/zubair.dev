@@ -28,7 +28,7 @@ const stats = [
 
 export default function Snapshot() {
     return (
-        <section className="pb-10 pt-4">
+        <section className="pb-10">
             <Container>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-gsap-stagger>
                     {stats.map((stat) => (

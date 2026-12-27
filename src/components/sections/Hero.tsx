@@ -28,8 +28,9 @@ export default function Hero() {
     const [active, setActive] = useState(0);
     const [started, setStarted] = useState(false);
     const [hovered, setHovered] = useState(false);
+    const [focused, setFocused] = useState(false);
 
-    const paused = !started || hovered;
+    const paused = !started || hovered || focused;
 
     const startAutoplay = useCallback(() => setStarted(true), []);
 
@@ -61,7 +62,7 @@ export default function Hero() {
     };
 
     return (
-        <section id="home" ref={heroRef} className="relative overflow-hidden pt-8 sm:pt-10 lg:pt-8">
+        <section id="home" ref={heroRef} className="relative overflow-hidden pb-6 pt-8 sm:pt-10 lg:pt-8">
             <Container>
                 <div
                     role="region"
@@ -70,6 +71,8 @@ export default function Hero() {
                     aria-label="Introduction"
                     onMouseEnter={() => setHovered(true)}
                     onMouseLeave={() => setHovered(false)}
+                    onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+                    onBlur={() => setFocused(false)}
                     onKeyDown={(event) => {
                         if (event.key === "ArrowRight") next();
                         if (event.key === "ArrowLeft") prev();

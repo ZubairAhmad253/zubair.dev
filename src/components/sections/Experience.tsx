@@ -56,13 +56,13 @@ export default function Experience() {
                                             </InfoRow>
 
                                             <div className="grid gap-3 sm:grid-cols-2">
-                                                <InfoRow icon={<MapPin className="h-4 w-4 shrink-0 text-cyan-400" />}>
+                                                <InfoRow icon={<MapPin className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />}>
                                                     {job.location}
                                                 </InfoRow>
 
                                                 <InfoRow
                                                     icon={
-                                                        <CalendarDays className="h-4 w-4 shrink-0 text-fuchsia-400" />
+                                                        <CalendarDays className="h-4 w-4 shrink-0 text-fuchsia-600 dark:text-fuchsia-400" />
                                                     }
                                                 >
                                                     {job.period}
@@ -81,7 +81,7 @@ export default function Experience() {
                                         <div className="mt-6 grid gap-3">
                                             {job.highlights.map((item) => (
                                                 <div key={item} className="flex items-start gap-3">
-                                                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-400" />
+                                                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />
                                                     <span className="text-sm leading-7 text-[var(--text)]">{item}</span>
                                                 </div>
                                             ))}

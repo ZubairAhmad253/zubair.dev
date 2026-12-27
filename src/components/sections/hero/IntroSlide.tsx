@@ -62,26 +62,26 @@ export default function IntroSlide() {
                                     </div>
 
                                     <span className="flex items-center gap-1.5 font-code text-[11px] text-[var(--muted)]">
-                                        <Code2 className="h-3.5 w-3.5 text-cyan-400" />
+                                        <Code2 className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" />
                                         developer.ts
                                     </span>
                                 </div>
 
                                 <pre className="overflow-hidden font-code text-[11px] leading-6 sm:text-xs">
                                     <code>
-                                        <span className="text-cyan-400">const</span>{" "}
-                                        <span className="text-fuchsia-400">developer</span>{" "}
+                                        <span className="text-cyan-700 dark:text-cyan-400">const</span>{" "}
+                                        <span className="text-fuchsia-700 dark:text-fuchsia-400">developer</span>{" "}
                                         <span className="text-[var(--muted)]">= {"{"}</span>
                                         {"\n  "}
-                                        <span className="text-orange-400">name</span>:{" "}
-                                        <span className="text-green-400">&quot;Zubair Ahmad&quot;</span>,{"\n  "}
-                                        <span className="text-orange-400">role</span>:{" "}
-                                        <span className="text-green-400">&quot;Full Stack Developer&quot;</span>,
+                                        <span className="text-orange-700 dark:text-orange-400">name</span>:{" "}
+                                        <span className="text-green-700 dark:text-green-400">&quot;Zubair Ahmad&quot;</span>,{"\n  "}
+                                        <span className="text-orange-700 dark:text-orange-400">role</span>:{" "}
+                                        <span className="text-green-700 dark:text-green-400">&quot;Full Stack Developer&quot;</span>,
                                         {"\n  "}
-                                        <span className="text-orange-400">stack</span>:{" "}
-                                        <span className="text-green-400">&quot;Node.js + Python&quot;</span>,{"\n  "}
-                                        <span className="text-orange-400">based</span>:{" "}
-                                        <span className="text-green-400">&quot;Doha, Qatar&quot;</span>,{"\n"}
+                                        <span className="text-orange-700 dark:text-orange-400">stack</span>:{" "}
+                                        <span className="text-green-700 dark:text-green-400">&quot;Node.js + Python&quot;</span>,{"\n  "}
+                                        <span className="text-orange-700 dark:text-orange-400">based</span>:{" "}
+                                        <span className="text-green-700 dark:text-green-400">&quot;Doha, Qatar&quot;</span>,{"\n"}
                                         {"};"}
                                     </code>
                                 </pre>

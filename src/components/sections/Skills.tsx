@@ -98,7 +98,7 @@ export default function Skills() {
                             data-gsap-item
                             className="flex items-start gap-3 rounded-[1.5rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)]"
                         >
-                            <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
+                            <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-400" />
                             <p className="text-sm leading-7 text-[var(--muted)]">{item}</p>
                         </div>
                     ))}

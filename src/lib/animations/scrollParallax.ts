@@ -94,13 +94,13 @@ export function createScrollParallax() {
         });
     });
 
-    // Section headings: the small eyebrow label lifts faster than the title
+    // Section headings: the small eyebrow label lifts slightly faster than the title (kept small so it never touches it)
     gsap.utils.toArray<HTMLElement>("[data-eyebrow]").forEach((item) => {
         gsap.fromTo(
             item,
-            { y: 40 },
+            { y: 10 },
             {
-                y: -40,
+                y: -14,
                 ease: "none",
                 scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: 0.6 },
             }
