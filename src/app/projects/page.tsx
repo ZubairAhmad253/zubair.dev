@@ -8,6 +8,7 @@ import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
 import ImageReveal from "@/components/ui/ImageReveal";
+import Chip from "@/components/ui/Chip";
 import CaseStudies from "@/components/sections/CaseStudies";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import { projects } from "@/data/projects";
@@ -72,12 +73,9 @@ export default function ProjectsPage() {
 
                                     <div className="mt-4 flex flex-1 flex-wrap content-start gap-2">
                                         {project.tech.map((tech) => (
-                                            <span
-                                                key={tech}
-                                                className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-1.5 font-code text-[11px] text-[var(--muted)]"
-                                            >
+                                            <Chip key={tech} className="px-3 py-1.5 text-[11px]">
                                                 {tech}
-                                            </span>
+                                            </Chip>
                                         ))}
                                     </div>
 

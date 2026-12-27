@@ -2,6 +2,8 @@ import { Compass } from "lucide-react";
 import PageShell from "@/components/layout/PageShell";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import ButtonRow from "@/components/ui/ButtonRow";
+import IconBox from "@/components/ui/IconBox";
 
 export default function NotFound() {
     return (
@@ -13,9 +15,7 @@ export default function NotFound() {
                             <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-fuchsia-500/10 to-orange-400/10" />
 
                             <div className="relative">
-                                <div className="rainbow-bg mx-auto mb-7 grid h-16 w-16 place-items-center rounded-3xl shadow-[var(--shadow-glow)]">
-                                    <Compass className="h-7 w-7 text-white" />
-                                </div>
+                                <IconBox icon={Compass} size="xl" className="mx-auto mb-7" />
 
                                 <p className="font-display text-5xl sm:text-6xl">
                                     <span className="rainbow-text">404</span>
@@ -30,12 +30,12 @@ export default function NotFound() {
                                     Let&apos;s get you back on track.
                                 </p>
 
-                                <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                                <ButtonRow className="mt-9">
                                     <GradientButton href="/">Back to Home</GradientButton>
                                     <GradientButton href="/projects" variant="secondary">
                                         View Projects
                                     </GradientButton>
-                                </div>
+                                </ButtonRow>
                             </div>
                         </div>
                     </div>

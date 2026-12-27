@@ -2,6 +2,11 @@ import { BriefcaseBusiness, CalendarDays, CheckCircle2, MapPin } from "lucide-re
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
+import Chip from "@/components/ui/Chip";
+import IconBox from "@/components/ui/IconBox";
+import InfoRow from "@/components/ui/InfoRow";
+import Label from "@/components/ui/Label";
+import StatusBadge from "@/components/ui/StatusBadge";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
@@ -25,19 +30,11 @@ export default function Experience() {
                                 <div className="relative grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
                                     <div>
                                         <div className="flex items-start gap-4">
-                                            <span className="rainbow-bg grid h-14 w-14 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)]">
-                                                <BriefcaseBusiness className="h-6 w-6 text-white" />
-                                            </span>
+                                            <IconBox icon={BriefcaseBusiness} size="lg" />
 
                                             <div>
                                                 {job.current && (
-                                                    <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-green-400/25 bg-green-400/10 px-3 py-1 text-xs font-semibold text-green-400">
-                                                        <span className="relative flex h-2 w-2">
-                                                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                                                            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
-                                                        </span>
-                                                        Currently working
-                                                    </span>
+                                                    <StatusBadge className="mb-2">Currently working</StatusBadge>
                                                 )}
 
                                                 <h3 className="font-heading text-2xl font-black text-[var(--text)] sm:text-3xl">
@@ -51,35 +48,24 @@ export default function Experience() {
                                         </div>
 
                                         <div className="mt-6 grid gap-3">
-                                            <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3">
-                                                <span className="rainbow-bg h-2 w-2 shrink-0 rounded-full" />
-                                                <span className="text-sm font-medium text-[var(--text)]">
+                                            <InfoRow icon={<span className="rainbow-bg h-2 w-2 shrink-0 rounded-full" />} textClassName="font-medium text-[var(--text)]">
                                                     {job.product}
-                                                </span>
-                                            </div>
+                                                </InfoRow>
 
                                             <div className="grid gap-3 sm:grid-cols-2">
-                                                <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3">
-                                                    <MapPin className="h-4 w-4 shrink-0 text-cyan-400" />
-                                                    <span className="text-sm text-[var(--muted)]">
-                                                        {job.location}
-                                                    </span>
-                                                </div>
+                                                <InfoRow icon={<MapPin className="h-4 w-4 shrink-0 text-cyan-400" />}>
+                                                    {job.location}
+                                                </InfoRow>
 
-                                                <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3">
-                                                    <CalendarDays className="h-4 w-4 shrink-0 text-fuchsia-400" />
-                                                    <span className="text-sm text-[var(--muted)]">
-                                                        {job.period}
-                                                    </span>
-                                                </div>
+                                                <InfoRow icon={<CalendarDays className="h-4 w-4 shrink-0 text-fuchsia-400" />}>
+                                                    {job.period}
+                                                </InfoRow>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                            What I do
-                                        </p>
+                                        <Label>What I do</Label>
 
                                         <p className="mt-4 text-base leading-8 text-[var(--muted)]">
                                             {job.description}
@@ -98,12 +84,7 @@ export default function Experience() {
 
                                         <div className="mt-7 flex flex-wrap gap-2">
                                             {job.tech.map((tech) => (
-                                                <span
-                                                    key={tech}
-                                                    className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3.5 py-2 font-code text-xs text-[var(--muted)]"
-                                                >
-                                                    {tech}
-                                                </span>
+                                                <Chip key={tech}>{tech}</Chip>
                                             ))}
                                         </div>
 

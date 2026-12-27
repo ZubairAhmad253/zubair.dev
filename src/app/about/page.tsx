@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/site";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
 import GradientButton from "@/components/ui/GradientButton";
+import ButtonRow from "@/components/ui/ButtonRow";
 import AboutPreview from "@/components/sections/AboutPreview";
 import Experience from "@/components/sections/Experience";
 import Skills from "@/components/sections/Skills";
@@ -29,12 +30,12 @@ export default function AboutPage() {
                 }
                 description="Who I am, where I work, the skills I bring and the tools I use to build premium web products."
             >
-                <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <ButtonRow>
                     <GradientButton href="/cv">Download CV</GradientButton>
                     <GradientButton href="/contact" variant="secondary">
                         Work With Me
                     </GradientButton>
-                </div>
+                </ButtonRow>
             </PageHero>
 
             <AboutPreview />

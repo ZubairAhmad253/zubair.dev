@@ -4,6 +4,8 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
 import ImageReveal from "@/components/ui/ImageReveal";
+import Chip from "@/components/ui/Chip";
+import IconBox from "@/components/ui/IconBox";
 import { projects } from "@/data/projects";
 import { shortTitle } from "@/lib/utils";
 
@@ -57,19 +59,18 @@ export default function FeaturedProjects({ limit = 3 }: FeaturedProjectsProps) {
                                     </h3>
                                     <div className="mt-3 flex flex-wrap gap-1.5">
                                         {project.tech.slice(0, 4).map((tech) => (
-                                            <span
-                                                key={tech}
-                                                className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-2.5 py-1 font-code text-[10px] text-[var(--muted)]"
-                                            >
+                                            <Chip key={tech} className="px-2.5 py-1 text-[10px]">
                                                 {tech}
-                                            </span>
+                                            </Chip>
                                         ))}
                                     </div>
                                 </div>
 
-                                <span className="rainbow-bg grid h-11 w-11 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)] transition-transform duration-300 group-hover:rotate-45">
-                                    <ArrowUpRight className="h-5 w-5 text-white" />
-                                </span>
+                                <IconBox
+                                    icon={ArrowUpRight}
+                                    size="sm"
+                                    className="transition-transform duration-300 group-hover:rotate-45"
+                                />
                             </div>
                         </Link>
                     ))}

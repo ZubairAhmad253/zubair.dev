@@ -10,6 +10,9 @@ import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
+import Card from "@/components/ui/Card";
+import Chip from "@/components/ui/Chip";
+import IconBox from "@/components/ui/IconBox";
 
 const cards = [
     {
@@ -81,12 +84,9 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
 
                             <div className="mt-6 flex flex-wrap gap-2">
                                 {highlights.map((item) => (
-                                    <span
-                                        key={item}
-                                        className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-2 text-xs font-semibold text-[var(--text)]"
-                                    >
+                                    <Chip key={item} mono={false} className="px-4 font-semibold text-[var(--text)]">
                                         {item}
-                                    </span>
+                                    </Chip>
                                 ))}
                             </div>
 
@@ -115,7 +115,7 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
                             align="left"
                         />
 
-                        <div className="mt-8 rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] sm:p-7">
+                        <Card className="mt-8 p-5 sm:p-7">
                             <p className="text-base leading-8 text-[var(--muted)]">
                                 I am a full stack developer who builds web apps that look
                                 high-end, work smoothly across devices, and run on clean,
@@ -147,20 +147,15 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
                                     Work With Me
                                 </GradientButton>
                             </div>
-                        </div>
+                        </Card>
                     </div>
 
                     <div className="grid gap-5 sm:grid-cols-2" data-gsap-stagger>
-                        {cards.map((card) => {
-                            const Icon = card.icon;
-
-                            return (
+                        {cards.map((card) => (
                                 <div key={card.title} data-gsap-item>
                                     <GlassCard className="h-full rounded-[1.75rem] p-5 sm:p-7">
                                         <div className="flex items-center gap-4 sm:block">
-                                            <div className="rainbow-bg grid h-11 w-11 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)] sm:mb-5 sm:h-12 sm:w-12">
-                                                <Icon className="h-5 w-5 text-white" />
-                                            </div>
+                                            <IconBox icon={card.icon} size="responsive" className="sm:mb-5" />
 
                                             <h3 className="font-heading text-lg font-bold text-[var(--text)]">
                                                 {card.title}
@@ -172,8 +167,7 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
                                         </p>
                                     </GlassCard>
                                 </div>
-                            );
-                        })}
+                        ))}
                     </div>
                 </div>
             </Container>

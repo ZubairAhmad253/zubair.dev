@@ -5,6 +5,10 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
+import IconBox from "@/components/ui/IconBox";
+import Label from "@/components/ui/Label";
+import RainbowPanel from "@/components/ui/RainbowPanel";
+import StatusDot from "@/components/ui/StatusDot";
 import ContactForm from "@/components/sections/ContactForm";
 import FAQ from "@/components/sections/FAQ";
 
@@ -58,24 +62,17 @@ export default function ContactPage() {
             <section className="pb-16 sm:pb-24">
                 <Container>
                     <div className="mx-auto grid max-w-6xl gap-8 [&>*]:min-w-0 lg:grid-cols-[1.3fr_0.7fr]">
-                        <div className="rainbow-border rounded-[2.4rem]" data-gsap-reveal>
-                            <div className="h-full rounded-[2.35rem] bg-[var(--surface)] p-6 shadow-[var(--shadow-glow)] sm:p-8">
-                                <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                    Project inquiry
-                                </p>
+                        <RainbowPanel data-gsap-reveal>
+                                <Label>Project inquiry</Label>
                                 <h2 className="mt-2 mb-7 font-heading text-2xl font-black text-[var(--text)]">
                                     Send me a message
                                 </h2>
 
                                 <ContactForm />
-                            </div>
-                        </div>
+                        </RainbowPanel>
 
                         <aside className="grid content-start gap-5 [&>*]:min-w-0" data-gsap-stagger>
-                            {channels.map((channel) => {
-                                const Icon = channel.icon;
-
-                                return (
+                            {channels.map((channel) => (
                                     <a
                                         key={channel.label}
                                         href={channel.href}
@@ -84,9 +81,7 @@ export default function ContactPage() {
                                         data-gsap-item
                                         className="group flex items-center gap-4 rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-glow)]"
                                     >
-                                        <span className="rainbow-bg grid h-12 w-12 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)]">
-                                            <Icon className="h-5 w-5 text-white" />
-                                        </span>
+                                        <IconBox icon={channel.icon} />
                                         <span className="min-w-0">
                                             <span className="block font-code text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
                                                 {channel.label}
@@ -96,8 +91,7 @@ export default function ContactPage() {
                                             </span>
                                         </span>
                                     </a>
-                                );
-                            })}
+                            ))}
 
                             <div
                                 data-gsap-item
@@ -112,10 +106,7 @@ export default function ContactPage() {
                                     <span className="text-sm text-[var(--muted)]">Replies by email or WhatsApp</span>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    <span className="relative flex h-2.5 w-2.5 shrink-0 mx-[5px]">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
-                                    </span>
+                                    <StatusDot className="mx-[5px] h-2.5 w-2.5 shrink-0" />
                                     <span className="text-sm text-[var(--muted)]">Available for new projects</span>
                                 </div>
                             </div>

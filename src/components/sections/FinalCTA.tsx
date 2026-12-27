@@ -1,6 +1,8 @@
 import { Mail, MessageCircle, Rocket } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import ButtonRow from "@/components/ui/ButtonRow";
+import Label from "@/components/ui/Label";
 import { gmailLink, whatsappLink } from "@/lib/site";
 
 export default function FinalCTA() {
@@ -16,9 +18,7 @@ export default function FinalCTA() {
                                 <Rocket className="h-7 w-7 text-white" />
                             </div>
 
-                            <p className="font-code text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
-                                Start a Project
-                            </p>
+                            <Label className="tracking-[0.35em]">Start a Project</Label>
 
                             <h2 className="mt-5 font-display text-[1.35rem] text-[var(--text)] sm:text-3xl lg:text-[2.2rem]">
                                 Have a website idea?{" "}
@@ -31,7 +31,7 @@ export default function FinalCTA() {
                                 smooth animations.
                             </p>
 
-                            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                            <ButtonRow className="mt-9">
                                 <GradientButton
                                     magnetic
                                     href={gmailLink()}
@@ -54,7 +54,7 @@ export default function FinalCTA() {
                                 <GradientButton magnetic href="/contact" variant="secondary">
                                     Project Form
                                 </GradientButton>
-                            </div>
+                            </ButtonRow>
                         </div>
                     </div>
                 </div>

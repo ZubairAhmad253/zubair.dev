@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, ExternalLink, Target, Wand2 } from "lucide-react";
+import { CheckCircle2, ExternalLink, Target, Wand2 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
 import ImageReveal from "@/components/ui/ImageReveal";
+import ButtonRow from "@/components/ui/ButtonRow";
+import CTACard from "@/components/ui/CTACard";
+import Card from "@/components/ui/Card";
+import Chip from "@/components/ui/Chip";
+import InfoRow from "@/components/ui/InfoRow";
+import Label from "@/components/ui/Label";
+import NextLinkSection from "@/components/ui/NextLinkSection";
+import RainbowPanel from "@/components/ui/RainbowPanel";
 import { getProject, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,6 +49,11 @@ export default async function ProjectPage({ params }: Props) {
     const index = projects.findIndex((item) => item.slug === project.slug);
     const next = projects[(index + 1) % projects.length];
 
+    const summary = [
+        { label: "Problem", text: project.problem, icon: Target, color: "text-cyan-400" },
+        { label: "Solution", text: project.solution, icon: Wand2, color: "text-fuchsia-400" },
+    ];
+
     return (
         <PageShell>
             <PageHero
@@ -51,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
                 backHref="/projects"
                 backLabel="All projects"
             >
-                <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <ButtonRow>
                     <GradientButton href={project.liveUrl} icon={false}>
                         <ExternalLink className="h-4 w-4 shrink-0" />
                         Live Preview
@@ -67,24 +79,26 @@ export default async function ProjectPage({ params }: Props) {
                             Start a Similar Project
                         </GradientButton>
                     )}
-                </div>
+                </ButtonRow>
             </PageHero>
 
             <section className="pb-12">
                 <Container>
-                    <div className="rainbow-border mx-auto max-w-6xl rounded-[2.4rem]" data-gsap-reveal>
-                        <div className="rounded-[2.35rem] bg-[var(--surface)] p-3 shadow-[var(--shadow-glow)] sm:p-4">
-                            <ImageReveal
-                                parallax
-                                src={project.image}
-                                alt={project.title}
-                                priority
-                                className="aspect-video rounded-[1.8rem]"
-                                imageClassName="object-cover object-top"
-                                sizes="(max-width: 1200px) 94vw, 1150px"
-                            />
-                        </div>
-                    </div>
+                    <RainbowPanel
+                        data-gsap-reveal
+                        className="mx-auto max-w-6xl"
+                        innerClassName="h-auto p-3 sm:p-4"
+                    >
+                        <ImageReveal
+                            parallax
+                            src={project.image}
+                            alt={project.title}
+                            priority
+                            className="aspect-video rounded-[1.8rem]"
+                            imageClassName="object-cover object-top"
+                            sizes="(max-width: 1200px) 94vw, 1150px"
+                        />
+                    </RainbowPanel>
                 </Container>
             </section>
 
@@ -92,93 +106,53 @@ export default async function ProjectPage({ params }: Props) {
                 <Container>
                     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.2fr_0.8fr]">
                         <div className="grid gap-6" data-gsap-stagger>
-                            <div
-                                data-gsap-item
-                                className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
-                            >
-                                <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                    Overview
-                                </p>
-                                <p className="mt-4 text-base leading-8 text-[var(--muted)]">
-                                    {project.overview}
-                                </p>
-                            </div>
+                            <Card data-gsap-item className="sm:p-8">
+                                <Label>Overview</Label>
+                                <p className="mt-4 text-base leading-8 text-[var(--muted)]">{project.overview}</p>
+                            </Card>
 
                             <div className="grid gap-6 sm:grid-cols-2">
-                                <div
-                                    data-gsap-item
-                                    className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)]"
-                                >
-                                    <div className="mb-3 flex items-center gap-2">
-                                        <Target className="h-4 w-4 text-cyan-400" />
-                                        <p className="font-code text-xs uppercase tracking-[0.25em] text-[var(--muted)]">
-                                            Problem
-                                        </p>
-                                    </div>
-                                    <p className="text-sm leading-7 text-[var(--muted)]">
-                                        {project.problem}
-                                    </p>
-                                </div>
-
-                                <div
-                                    data-gsap-item
-                                    className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)]"
-                                >
-                                    <div className="mb-3 flex items-center gap-2">
-                                        <Wand2 className="h-4 w-4 text-fuchsia-400" />
-                                        <p className="font-code text-xs uppercase tracking-[0.25em] text-[var(--muted)]">
-                                            Solution
-                                        </p>
-                                    </div>
-                                    <p className="text-sm leading-7 text-[var(--muted)]">
-                                        {project.solution}
-                                    </p>
-                                </div>
+                                {summary.map(({ label, text, icon: Icon, color }) => (
+                                    <Card key={label} data-gsap-item>
+                                        <div className="mb-3 flex items-center gap-2">
+                                            <Icon className={`h-4 w-4 ${color}`} />
+                                            <Label className="tracking-[0.25em]">{label}</Label>
+                                        </div>
+                                        <p className="text-sm leading-7 text-[var(--muted)]">{text}</p>
+                                    </Card>
+                                ))}
                             </div>
 
-                            <div
-                                data-gsap-item
-                                className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] sm:p-8"
-                            >
-                                <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                    Key Features
-                                </p>
+                            <Card data-gsap-item className="sm:p-8">
+                                <Label>Key Features</Label>
 
                                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                                     {project.features.map((feature) => (
-                                        <div
+                                        <InfoRow
                                             key={feature}
-                                            className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3"
+                                            icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />}
+                                            className="items-start"
+                                            textClassName="text-[var(--text)]"
                                         >
-                                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
-                                            <span className="text-sm text-[var(--text)]">{feature}</span>
-                                        </div>
+                                            {feature}
+                                        </InfoRow>
                                     ))}
                                 </div>
-                            </div>
+                            </Card>
                         </div>
 
                         <aside className="grid content-start gap-6">
-                            <div className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)]">
-                                <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                    Tech Stack
-                                </p>
+                            <Card>
+                                <Label>Tech Stack</Label>
                                 <div className="mt-5 flex flex-wrap gap-2">
                                     {project.tech.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3.5 py-2 font-code text-xs text-[var(--muted)]"
-                                        >
-                                            {tech}
-                                        </span>
+                                        <Chip key={tech}>{tech}</Chip>
                                     ))}
                                 </div>
-                            </div>
+                            </Card>
 
-                            <div className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)]">
-                                <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                    Links
-                                </p>
+                            <Card>
+                                <Label>Links</Label>
                                 <div className="mt-5 grid gap-3">
                                     <GradientButton href={project.liveUrl} icon={false} className="w-full">
                                         <ExternalLink className="h-4 w-4 shrink-0" />
@@ -196,49 +170,18 @@ export default async function ProjectPage({ params }: Props) {
                                         </GradientButton>
                                     )}
                                 </div>
-                            </div>
+                            </Card>
 
-                            <div className="rainbow-border rounded-[2rem]">
-                                <div className="rounded-[1.95rem] bg-[var(--surface)] p-6">
-                                    <p className="font-heading text-lg font-bold text-[var(--text)]">
-                                        Want a project like this?
-                                    </p>
-                                    <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                                        Tell me about your idea and I will reply with how I would build it.
-                                    </p>
-                                    <div className="mt-5">
-                                        <GradientButton href="/contact" className="w-full">
-                                            Start a Project
-                                        </GradientButton>
-                                    </div>
-                                </div>
-                            </div>
+                            <CTACard
+                                title="Want a project like this?"
+                                text="Tell me about your idea and I will reply with how I would build it."
+                            />
                         </aside>
                     </div>
                 </Container>
             </section>
 
-            <section className="pb-16 pt-4 sm:pb-24 sm:pt-8">
-                <Container>
-                    <Link
-                        href={`/projects/${next.slug}`}
-                        className="group mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-glow)] sm:flex-row sm:items-center sm:p-8"
-                    >
-                        <div>
-                            <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                Next Project
-                            </p>
-                            <p className="mt-2 font-heading text-2xl font-black text-[var(--text)]">
-                                {next.title}
-                            </p>
-                        </div>
-
-                        <span className="rainbow-bg grid h-12 w-12 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)]">
-                            <ArrowRight className="h-5 w-5 text-white transition-transform group-hover:translate-x-1" />
-                        </span>
-                    </Link>
-                </Container>
-            </section>
+            <NextLinkSection label="Next Project" title={next.title} href={`/projects/${next.slug}`} />
         </PageShell>
     );
 }
