@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 const subscribe = () => () => {};
 
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <motion.button
+    <m.button
       whileTap={{ scale: 0.9 }}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
@@ -35,6 +35,6 @@ export default function ThemeToggle() {
       <span className="relative grid h-8 w-8 place-items-center rounded-full bg-[var(--surface)]">
         {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </span>
-    </motion.button>
+    </m.button>
   );
 }

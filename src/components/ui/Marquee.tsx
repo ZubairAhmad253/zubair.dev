@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { cn } from "@/lib/utils";
 
 type MarqueeProps = {
@@ -27,7 +27,7 @@ export default function Marquee({ children, duration = 28, className, trackClass
             )}
         >
             {[0, 1].map((copy) => (
-                <motion.div
+                <m.div
                     key={copy}
                     aria-hidden={copy === 1}
                     animate={{ x: ["0%", "-100%"] }}
@@ -35,7 +35,7 @@ export default function Marquee({ children, duration = 28, className, trackClass
                     className={cn("flex min-w-full shrink-0 justify-around gap-5 pr-5", trackClassName)}
                 >
                     {children}
-                </motion.div>
+                </m.div>
             ))}
         </div>
     );
