@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import InstallApp from "@/components/ui/InstallApp";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { services } from "@/data/services";
 import { gmailLink, whatsappLink } from "@/lib/site";
@@ -112,6 +113,8 @@ export default function Footer() {
                                 <MessageCircle className="h-4 w-4 shrink-0" />
                                 WhatsApp
                             </GradientButton>
+
+                            <InstallApp />
                         </div>
                     </div>
                 </div>
