@@ -1,13 +1,4 @@
-import {
-    Code,
-    Gauge,
-    MonitorSmartphone,
-    Palette,
-    Rocket,
-    Sparkles,
-    ShieldCheck,
-    Wand2,
-} from "lucide-react";
+import { Code, Gauge, MonitorSmartphone, Palette, Rocket, Sparkles, ShieldCheck, Wand2 } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Marquee from "@/components/ui/Marquee";
 
@@ -37,17 +28,12 @@ export default function ValueStrip() {
                             const Icon = item.icon;
 
                             return (
-                                <div
-                                    key={item.text}
-                                    className="rainbow-border rounded-full"
-                                >
+                                <div key={item.text} className="rainbow-border rounded-full">
                                     <div className="flex items-center gap-3 rounded-full bg-[var(--surface)] px-5 py-2 shadow-[var(--shadow-soft)]">
                                         <span className="rainbow-bg grid h-8 w-8 place-items-center rounded-full shadow-[var(--shadow-glow)]">
                                             <Icon className="h-4 w-4 text-white" />
                                         </span>
-                                        <span className="text-sm font-medium text-[var(--muted)]">
-                                            {item.text}
-                                        </span>
+                                        <span className="text-sm font-medium text-[var(--muted)]">{item.text}</span>
                                     </div>
                                 </div>
                             );

@@ -32,42 +32,43 @@ export default function Services({ limit, hideHeading = false }: ServicesProps) 
                     data-gsap-stagger
                 >
                     {items.map((service) => (
-                            <div
-                                key={service.title}
-                                data-gsap-item
-                                className="group relative rounded-[2rem]"
-                            >
-                                <div className="rainbow-border rounded-[2rem]">
-                                    <div data-spotlight className="relative h-full rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-glow)] sm:p-7">
-                                        <FeatureCardHeading icon={service.icon} title={service.title} titleClassName="text-xl" />
-                                        <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                                            {service.desc}
-                                        </p>
-                                        <div className="mt-6 space-y-3">
-                                            {service.features.map((f) => (
-                                                <div
-                                                    key={f}
-                                                    className="flex items-center gap-2 text-sm text-[var(--muted)]"
-                                                >
-                                                    <span className="rainbow-bg h-2 w-2 rounded-full" />
-                                                    {f}
-                                                </div>
-                                            ))}
-                                        </div>
-                                        <div className="mt-7">
-                                            <GradientButton
-                                                href={`/services/${service.slug}`}
-                                                variant="secondary"
-                                                className="w-full !py-3 !px-5"
-                                                icon={false}
+                        <div key={service.title} data-gsap-item className="group relative rounded-[2rem]">
+                            <div className="rainbow-border rounded-[2rem]">
+                                <div
+                                    data-spotlight
+                                    className="relative h-full rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-glow)] sm:p-7"
+                                >
+                                    <FeatureCardHeading
+                                        icon={service.icon}
+                                        title={service.title}
+                                        titleClassName="text-xl"
+                                    />
+                                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{service.desc}</p>
+                                    <div className="mt-6 space-y-3">
+                                        {service.features.map((f) => (
+                                            <div
+                                                key={f}
+                                                className="flex items-center gap-2 text-sm text-[var(--muted)]"
                                             >
-                                                Learn More
-                                                <span className="sr-only"> about {service.title}</span>
-                                            </GradientButton>
-                                        </div>
+                                                <span className="rainbow-bg h-2 w-2 rounded-full" />
+                                                {f}
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="mt-7">
+                                        <GradientButton
+                                            href={`/services/${service.slug}`}
+                                            variant="secondary"
+                                            className="w-full !py-3 !px-5"
+                                            icon={false}
+                                        >
+                                            Learn More
+                                            <span className="sr-only"> about {service.title}</span>
+                                        </GradientButton>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                     ))}
                 </div>
 

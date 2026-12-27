@@ -1,11 +1,4 @@
-import {
-    ArrowRight,
-    CheckCircle2,
-    ShieldCheck,
-    Sparkles,
-    XCircle,
-    Zap,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, XCircle, Zap } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ImageReveal from "@/components/ui/ImageReveal";
@@ -69,16 +62,13 @@ export default function BeforeAfter() {
                             />
 
                             <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
-                                The old layout works, but it does not create enough confidence.
-                                Visitors see a normal website instead of a professional brand.
+                                The old layout works, but it does not create enough confidence. Visitors see a normal
+                                website instead of a professional brand.
                             </p>
 
                             <div className="mt-6 grid gap-3">
                                 {beforePoints.map((point) => (
-                                    <InfoRow
-                                        key={point}
-                                        icon={<XCircle className="h-4 w-4 shrink-0 text-red-400" />}
-                                    >
+                                    <InfoRow key={point} icon={<XCircle className="h-4 w-4 shrink-0 text-red-400" />}>
                                         {point}
                                     </InfoRow>
                                 ))}
@@ -116,19 +106,19 @@ export default function BeforeAfter() {
                                 />
 
                                 <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
-                                    The new design feels modern, credible, and easy to understand.
-                                    It guides visitors toward trust, action, and contact.
+                                    The new design feels modern, credible, and easy to understand. It guides visitors
+                                    toward trust, action, and contact.
                                 </p>
 
                                 <div className="mt-6 grid gap-3">
                                     {afterPoints.map((point) => (
                                         <InfoRow
-                                        key={point}
-                                        icon={<CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />}
-                                        textClassName="font-medium text-[var(--text)]"
-                                    >
-                                        {point}
-                                    </InfoRow>
+                                            key={point}
+                                            icon={<CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />}
+                                            textClassName="font-medium text-[var(--text)]"
+                                        >
+                                            {point}
+                                        </InfoRow>
                                     ))}
                                 </div>
 

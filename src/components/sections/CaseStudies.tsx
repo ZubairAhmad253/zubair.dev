@@ -22,59 +22,53 @@ export default function CaseStudies() {
 
                 <div className="mt-10 grid sm:mt-14 gap-6 lg:grid-cols-3" data-gsap-stagger>
                     {caseStudies.map((item, index) => (
-                            <div key={item.title} data-gsap-item>
-                                <GlassCard className="group h-full overflow-hidden">
-                                    <div className="mb-6 flex items-center justify-between">
-                                        <IconBox icon={item.icon} size="lg" />
+                        <div key={item.title} data-gsap-item>
+                            <GlassCard className="group h-full overflow-hidden">
+                                <div className="mb-6 flex items-center justify-between">
+                                    <IconBox icon={item.icon} size="lg" />
 
-                                        <span className="font-code text-xs text-[var(--muted)]">
-                                            {twoDigits(index + 1)}
-                                        </span>
+                                    <span className="font-code text-xs text-[var(--muted)]">
+                                        {twoDigits(index + 1)}
+                                    </span>
+                                </div>
+
+                                <h3 className="font-heading text-xl font-bold text-[var(--text)]">{item.title}</h3>
+
+                                <div className="mt-6 space-y-5">
+                                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
+                                        <Label className="tracking-[0.25em]">Challenge</Label>
+                                        <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{item.challenge}</p>
                                     </div>
 
-                                    <h3 className="font-heading text-xl font-bold text-[var(--text)]">
-                                        {item.title}
-                                    </h3>
+                                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
+                                        <Label className="tracking-[0.25em]">Solution</Label>
+                                        <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{item.solution}</p>
+                                    </div>
 
-                                    <div className="mt-6 space-y-5">
-                                        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                            <Label className="tracking-[0.25em]">Challenge</Label>
-                                            <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                                                {item.challenge}
+                                    <div className="rainbow-border rounded-2xl">
+                                        <div className="relative rounded-2xl bg-[var(--surface)] p-4">
+                                            <Label className="tracking-[0.25em]">Result</Label>
+                                            <p className="mt-2 text-sm font-semibold leading-7 text-[var(--text)]">
+                                                {item.result}
                                             </p>
                                         </div>
-
-                                        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                            <Label className="tracking-[0.25em]">Solution</Label>
-                                            <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                                                {item.solution}
-                                            </p>
-                                        </div>
-
-                                        <div className="rainbow-border rounded-2xl">
-                                            <div className="relative rounded-2xl bg-[var(--surface)] p-4">
-                                                <Label className="tracking-[0.25em]">Result</Label>
-                                                <p className="mt-2 text-sm font-semibold leading-7 text-[var(--text)]">
-                                                    {item.result}
-                                                </p>
-                                            </div>
-                                        </div>
                                     </div>
+                                </div>
 
-                                    <div className="mt-7">
-                                        <GradientButton
-                                            href={`/case-studies/${item.slug}`}
-                                            variant="secondary"
-                                            icon={false}
-                                            className="w-full"
-                                        >
-                                            View thinking
-                                            <span className="sr-only"> behind {item.title}</span>
-                                            <ArrowUpRight className="h-4 w-4 shrink-0" />
-                                        </GradientButton>
-                                    </div>
-                                </GlassCard>
-                            </div>
+                                <div className="mt-7">
+                                    <GradientButton
+                                        href={`/case-studies/${item.slug}`}
+                                        variant="secondary"
+                                        icon={false}
+                                        className="w-full"
+                                    >
+                                        View thinking
+                                        <span className="sr-only"> behind {item.title}</span>
+                                        <ArrowUpRight className="h-4 w-4 shrink-0" />
+                                    </GradientButton>
+                                </div>
+                            </GlassCard>
+                        </div>
                     ))}
                 </div>
             </Container>

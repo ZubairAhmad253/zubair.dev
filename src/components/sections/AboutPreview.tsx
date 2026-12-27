@@ -1,11 +1,4 @@
-import {
-    BadgeCheck,
-    Braces,
-    Layers3,
-    MousePointerClick,
-    Sparkles,
-    Timer,
-} from "lucide-react";
+import { BadgeCheck, Braces, Layers3, MousePointerClick, Sparkles, Timer } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -47,12 +40,7 @@ const cards = [
     },
 ];
 
-const highlights = [
-    "Full Stack Developer",
-    "Node.js & Express",
-    "Python",
-    "Premium UI",
-];
+const highlights = ["Full Stack Developer", "Node.js & Express", "Python", "Premium UI"];
 
 type AboutPreviewProps = {
     /** Home page highlight: fewer cards and a link to the About page */
@@ -77,9 +65,9 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
 
                         <div>
                             <p className="text-base leading-8 text-[var(--muted)] sm:text-lg">
-                                I design and build web apps end to end — clean React and Next.js
-                                interfaces on top of Node.js, Express.js, and Python backends.
-                                Currently a Support Engineer at Badr Technology LLC in Doha.
+                                I design and build web apps end to end — clean React and Next.js interfaces on top of
+                                Node.js, Express.js, and Python backends. Currently a Support Engineer at Badr
+                                Technology LLC in Doha.
                             </p>
 
                             <div className="mt-6 flex flex-wrap gap-2">
@@ -117,25 +105,22 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
 
                         <Card className="mt-8 p-5 sm:p-7">
                             <p className="text-base leading-8 text-[var(--muted)]">
-                                I am a full stack developer who builds web apps that look
-                                high-end, work smoothly across devices, and run on clean,
-                                dependable backends — helping businesses and brands look more
+                                I am a full stack developer who builds web apps that look high-end, work smoothly across
+                                devices, and run on clean, dependable backends — helping businesses and brands look more
                                 trustworthy online.
                             </p>
 
                             <p className="mt-4 text-base leading-8 text-[var(--muted)]">
-                                I currently work as a Support Engineer at Badr Technology LLC,
-                                the company behind the BadrGo ride-hailing platform in Qatar,
-                                where I build with Node.js, Express.js, and Python.
+                                I currently work as a Support Engineer at Badr Technology LLC, the company behind the
+                                BadrGo ride-hailing platform in Qatar, where I build with Node.js, Express.js, and
+                                Python.
                             </p>
 
                             <div className="mt-7 grid gap-3 sm:grid-cols-2">
                                 {highlights.map((item) => (
                                     <div key={item} className="rainbow-border rounded-full">
                                         <div className="rounded-full bg-[var(--surface-soft)] px-5 py-3 text-center">
-                                            <p className="font-heading text-sm font-bold text-[var(--text)]">
-                                                {item}
-                                            </p>
+                                            <p className="font-heading text-sm font-bold text-[var(--text)]">{item}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -152,21 +137,19 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
 
                     <div className="grid gap-5 sm:grid-cols-2" data-gsap-stagger>
                         {cards.map((card) => (
-                                <div key={card.title} data-gsap-item>
-                                    <GlassCard className="h-full rounded-[1.75rem] p-5 sm:p-7">
-                                        <div className="flex items-center gap-4 sm:block">
-                                            <IconBox icon={card.icon} size="responsive" className="sm:mb-5" />
+                            <div key={card.title} data-gsap-item>
+                                <GlassCard className="h-full rounded-[1.75rem] p-5 sm:p-7">
+                                    <div className="flex items-center gap-4 sm:block">
+                                        <IconBox icon={card.icon} size="responsive" className="sm:mb-5" />
 
-                                            <h3 className="font-heading text-lg font-bold text-[var(--text)]">
-                                                {card.title}
-                                            </h3>
-                                        </div>
+                                        <h3 className="font-heading text-lg font-bold text-[var(--text)]">
+                                            {card.title}
+                                        </h3>
+                                    </div>
 
-                                        <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                                            {card.text}
-                                        </p>
-                                    </GlassCard>
-                                </div>
+                                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{card.text}</p>
+                                </GlassCard>
+                            </div>
                         ))}
                     </div>
                 </div>

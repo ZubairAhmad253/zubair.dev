@@ -63,34 +63,34 @@ export default function ContactPage() {
                 <Container>
                     <div className="mx-auto grid max-w-6xl gap-8 [&>*]:min-w-0 lg:grid-cols-[1.3fr_0.7fr]">
                         <RainbowPanel data-gsap-reveal>
-                                <Label>Project inquiry</Label>
-                                <h2 className="mt-2 mb-7 font-heading text-2xl font-black text-[var(--text)]">
-                                    Send me a message
-                                </h2>
+                            <Label>Project inquiry</Label>
+                            <h2 className="mt-2 mb-7 font-heading text-2xl font-black text-[var(--text)]">
+                                Send me a message
+                            </h2>
 
-                                <ContactForm />
+                            <ContactForm />
                         </RainbowPanel>
 
                         <aside className="grid content-start gap-5 [&>*]:min-w-0" data-gsap-stagger>
                             {channels.map((channel) => (
-                                    <a
-                                        key={channel.label}
-                                        href={channel.href}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        data-gsap-item
-                                        className="group flex items-center gap-4 rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-glow)]"
-                                    >
-                                        <IconBox icon={channel.icon} />
-                                        <span className="min-w-0">
-                                            <span className="block font-code text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
-                                                {channel.label}
-                                            </span>
-                                            <span className="mt-1 block truncate font-heading text-sm font-bold text-[var(--text)]">
-                                                {channel.value}
-                                            </span>
+                                <a
+                                    key={channel.label}
+                                    href={channel.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    data-gsap-item
+                                    className="group flex items-center gap-4 rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-glow)]"
+                                >
+                                    <IconBox icon={channel.icon} />
+                                    <span className="min-w-0">
+                                        <span className="block font-code text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+                                            {channel.label}
                                         </span>
-                                    </a>
+                                        <span className="mt-1 block truncate font-heading text-sm font-bold text-[var(--text)]">
+                                            {channel.value}
+                                        </span>
+                                    </span>
+                                </a>
                             ))}
 
                             <div
