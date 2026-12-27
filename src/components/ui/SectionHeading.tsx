@@ -38,7 +38,7 @@ export default function SectionHeading({
             )}
 
             {eyebrow && (
-                <p data-eyebrow className="mb-4 font-code text-xs font-medium uppercase tracking-[0.35em] text-[var(--muted)]">
+                <p className="mb-4 font-code text-xs font-medium uppercase tracking-[0.35em] text-[var(--muted)]">
                     {eyebrow}
                 </p>
             )}
@@ -48,7 +48,7 @@ export default function SectionHeading({
             </h2>
 
             {description && (
-                <p data-parallax="0.08" className="mt-5 text-base leading-8 text-[var(--muted)] sm:text-lg">
+                <p className="mt-5 text-base leading-8 text-[var(--muted)] sm:text-lg">
                     {description}
                 </p>
             )}

@@ -1,22 +1,26 @@
 "use client";
 
-import { useScroll, useSpring } from "framer-motion";
-import * as m from "framer-motion/m";
+import { useEffect, useRef } from "react";
+import { onScrollProgress } from "@/lib/scrollProgress";
 
+/** Rainbow line at the top of the page that grows while scrolling */
 export default function ScrollProgress() {
-    const { scrollYProgress } = useScroll();
+    const ref = useRef<HTMLDivElement>(null);
 
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 130,
-        damping: 28,
-        restDelta: 0.001,
-    });
+    useEffect(
+        () =>
+            onScrollProgress((progress) => {
+                if (ref.current) ref.current.style.transform = `scaleX(${progress})`;
+            }),
+        []
+    );
 
     return (
-        <m.div
+        <div
+            ref={ref}
             aria-hidden="true"
-            style={{ scaleX }}
-            className="fixed left-0 top-0 z-[90] h-1 w-full origin-left rainbow-bg shadow-[var(--shadow-glow)] print:hidden"
+            style={{ transform: "scaleX(0)" }}
+            className="rainbow-bg fixed left-0 top-0 z-[90] h-1 w-full origin-left shadow-[var(--shadow-glow)] will-change-transform print:hidden"
         />
     );
 }

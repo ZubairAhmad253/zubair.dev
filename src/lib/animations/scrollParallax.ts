@@ -1,6 +1,6 @@
 import gsap from "gsap";
 
-/** Movement scrubbed to the scroll position. Call inside a gsap.matchMedia. */
+/** Movement tied directly to the scroll position (Lenis already smooths it). Call inside a gsap.matchMedia. */
 export function createScrollParallax() {
     // Elements drift at their own speed: data-parallax="-0.3" moves up faster than the page
     gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((item) => {
@@ -15,7 +15,7 @@ export function createScrollParallax() {
                     trigger: document.documentElement,
                     start: "top top",
                     end: "bottom bottom",
-                    scrub: 0.6,
+                    scrub: true,
                     invalidateOnRefresh: true,
                 },
             });
@@ -32,7 +32,7 @@ export function createScrollParallax() {
                     trigger: item,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 0.6,
+                    scrub: true,
                     invalidateOnRefresh: true,
                 },
             }
@@ -52,7 +52,7 @@ export function createScrollParallax() {
                     trigger: item.parentElement ?? item,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 0.6,
+                    scrub: true,
                 },
             }
         );
@@ -72,7 +72,7 @@ export function createScrollParallax() {
                     trigger: item.parentElement ?? item,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 0.8,
+                    scrub: true,
                 },
             }
         );
@@ -89,21 +89,8 @@ export function createScrollParallax() {
                 trigger: item,
                 start: "top top+=120",
                 end: "bottom top",
-                scrub: 0.5,
+                scrub: true,
             },
         });
-    });
-
-    // Section headings: the small eyebrow label lifts slightly faster than the title (kept small so it never touches it)
-    gsap.utils.toArray<HTMLElement>("[data-eyebrow]").forEach((item) => {
-        gsap.fromTo(
-            item,
-            { y: 10 },
-            {
-                y: -14,
-                ease: "none",
-                scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: 0.6 },
-            }
-        );
     });
 }

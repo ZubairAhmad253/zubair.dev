@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { scrollToTop } from "@/components/providers/SmoothScrollProvider";
+import { onScrollProgress } from "@/lib/scrollProgress";
 import { cn } from "@/lib/utils";
 
 const RADIUS = 20;
@@ -14,19 +15,13 @@ export default function BackToTop() {
     const ringRef = useRef<SVGCircleElement>(null);
 
     useEffect(() => {
-        const onScroll = () => {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = max > 0 ? window.scrollY / max : 0;
-
-            setVisible(window.scrollY > window.innerHeight * 0.8);
-            if (ringRef.current) {
+        return onScrollProgress((progress, y) => {
+            const show = y > window.innerHeight * 0.8;
+            setVisible(show);
+            if (show && ringRef.current) {
                 ringRef.current.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
             }
-        };
-
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
+        });
     }, []);
 
     return (

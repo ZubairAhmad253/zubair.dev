@@ -84,7 +84,7 @@ export default function Hero() {
                         ref={frameRef}
                         className="rainbow-border rounded-[2.5rem] shadow-[var(--shadow-glow)]"
                     >
-                        <div className="relative overflow-hidden rounded-[2.45rem] bg-[var(--surface)]/85 backdrop-blur-xl">
+                        <div className="relative overflow-hidden rounded-[2.45rem] bg-[var(--surface)]/85">
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-400/5 via-fuchsia-500/5 to-orange-400/5" />
 
                             {/* Floating light orbs — drift on their own and move against the cursor */}

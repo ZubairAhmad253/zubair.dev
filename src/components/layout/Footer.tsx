@@ -17,7 +17,7 @@ const footerLinks = [
 
 export default function Footer() {
     return (
-        <footer className="border-t border-[var(--border)] bg-[var(--surface)]/70 py-12 backdrop-blur-xl print:hidden">
+        <footer className="border-t border-[var(--border)] bg-[var(--surface)]/70 py-12 print:hidden">
             <Container>
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
                     <div className="col-span-2 lg:col-span-1">
