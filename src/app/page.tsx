@@ -1,11 +1,5 @@
-import Navbar from "@/components/layout/Navbar";
 import { site } from "@/lib/site";
-import Footer from "@/components/layout/Footer";
-
-import CursorGlow from "@/components/ui/CursorGlow";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import BackToTop from "@/components/ui/BackToTop";
-
+import PageShell from "@/components/layout/PageShell";
 import SplashScreen from "@/components/sections/SplashScreen";
 import Hero from "@/components/sections/Hero";
 import Snapshot from "@/components/sections/Snapshot";
@@ -49,18 +43,12 @@ export default function HomePage() {
   return (
     <>
       <SplashScreen />
-      <ScrollProgress />
-      <CursorGlow />
-      <Navbar />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <main>
-        <div className="noise" />
-
+      <PageShell>
         <Hero />
         <Snapshot />
         <ValueStrip />
@@ -71,10 +59,7 @@ export default function HomePage() {
         <TechStack compact />
         <Testimonials />
         <FinalCTA />
-      </main>
-
-      <Footer />
-      <BackToTop />
+      </PageShell>
     </>
   );
 }
