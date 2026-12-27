@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cvPdfPath } from "@/data/cv";
 import { pageMeta } from "@/lib/site";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
@@ -31,7 +32,9 @@ export default function AboutPage() {
                 description="Who I am, where I work, the skills I bring and the tools I use to build premium web products."
             >
                 <ButtonRow>
-                    <GradientButton href="/cv">Download CV</GradientButton>
+                    <GradientButton href={cvPdfPath} download>
+                        Download CV
+                    </GradientButton>
                     <GradientButton href="/contact" variant="secondary">
                         Work With Me
                     </GradientButton>

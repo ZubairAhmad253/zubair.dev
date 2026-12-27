@@ -6,6 +6,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import Card from "@/components/ui/Card";
 import Chip from "@/components/ui/Chip";
 import IconBox from "@/components/ui/IconBox";
+import { cvPdfPath } from "@/data/cv";
 
 const cards = [
     {
@@ -80,7 +81,7 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
 
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <GradientButton href="/about">More About Me</GradientButton>
-                                <GradientButton href="/cv" variant="secondary">
+                                <GradientButton href={cvPdfPath} download variant="secondary">
                                     Download CV
                                 </GradientButton>
                             </div>
@@ -127,7 +128,9 @@ export default function AboutPreview({ compact = false }: AboutPreviewProps) {
                             </div>
 
                             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                                <GradientButton href="/cv">Download CV</GradientButton>
+                                <GradientButton href={cvPdfPath} download>
+                                    Download CV
+                                </GradientButton>
                                 <GradientButton href="/contact" variant="secondary">
                                     Work With Me
                                 </GradientButton>
