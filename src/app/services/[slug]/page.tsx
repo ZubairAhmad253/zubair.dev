@@ -87,7 +87,7 @@ export default async function ServicePage({ params }: Props) {
                                 {service.includes.map((item) => (
                                     <InfoRow
                                         key={item}
-                                        icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />}
+                                        icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />}
                                         className="items-start"
                                         textClassName="text-[var(--text)]"
                                     >
@@ -100,7 +100,7 @@ export default async function ServicePage({ params }: Props) {
                         <aside className="grid content-start gap-6">
                             <Card>
                                 <div className="flex items-center gap-2">
-                                    <Users className="h-4 w-4 text-cyan-400" />
+                                    <Users className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
                                     <Label>Ideal for</Label>
                                 </div>
                                 <div className="mt-5 grid gap-2">

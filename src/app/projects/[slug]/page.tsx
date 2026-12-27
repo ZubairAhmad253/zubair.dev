@@ -50,8 +50,8 @@ export default async function ProjectPage({ params }: Props) {
     const next = projects[(index + 1) % projects.length];
 
     const summary = [
-        { label: "Problem", text: project.problem, icon: Target, color: "text-cyan-400" },
-        { label: "Solution", text: project.solution, icon: Wand2, color: "text-fuchsia-400" },
+        { label: "Problem", text: project.problem, icon: Target, color: "text-cyan-600 dark:text-cyan-400" },
+        { label: "Solution", text: project.solution, icon: Wand2, color: "text-fuchsia-600 dark:text-fuchsia-400" },
     ];
 
     return (
@@ -130,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
                                     {project.features.map((feature) => (
                                         <InfoRow
                                             key={feature}
-                                            icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />}
+                                            icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />}
                                             className="items-start"
                                             textClassName="text-[var(--text)]"
                                         >

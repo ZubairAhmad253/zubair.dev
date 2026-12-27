@@ -48,7 +48,7 @@ export default function BeforeAfter() {
                                 </div>
 
                                 <span className="grid h-11 w-11 place-items-center rounded-2xl border border-red-400/25 bg-red-400/10">
-                                    <XCircle className="h-5 w-5 text-red-400" />
+                                    <XCircle className="h-5 w-5 text-red-600 dark:text-red-400" />
                                 </span>
                             </div>
 
@@ -68,7 +68,7 @@ export default function BeforeAfter() {
 
                             <div className="mt-6 grid gap-3">
                                 {beforePoints.map((point) => (
-                                    <InfoRow key={point} icon={<XCircle className="h-4 w-4 shrink-0 text-red-400" />}>
+                                    <InfoRow key={point} icon={<XCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />}>
                                         {point}
                                     </InfoRow>
                                 ))}
@@ -114,7 +114,7 @@ export default function BeforeAfter() {
                                     {afterPoints.map((point) => (
                                         <InfoRow
                                             key={point}
-                                            icon={<CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />}
+                                            icon={<CheckCircle2 className="h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />}
                                             textClassName="font-medium text-[var(--text)]"
                                         >
                                             {point}
@@ -124,14 +124,14 @@ export default function BeforeAfter() {
 
                                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                                     <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                        <ShieldCheck className="mb-3 h-5 w-5 text-cyan-400" />
+                                        <ShieldCheck className="mb-3 h-5 w-5 text-cyan-600 dark:text-cyan-400" />
                                         <p className="font-heading text-sm font-bold text-[var(--text)]">
                                             Builds trust faster
                                         </p>
                                     </div>
 
                                     <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                        <Zap className="mb-3 h-5 w-5 text-orange-400" />
+                                        <Zap className="mb-3 h-5 w-5 text-orange-600 dark:text-orange-400" />
                                         <p className="font-heading text-sm font-bold text-[var(--text)]">
                                             Makes hiring easier
                                         </p>

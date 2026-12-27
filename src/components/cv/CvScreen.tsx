@@ -92,7 +92,7 @@ export default function CvScreen() {
                                                     rel={external ? "noreferrer" : undefined}
                                                     className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-2.5 text-sm text-[var(--muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                                                 >
-                                                    <Icon className="h-4 w-4 shrink-0 text-cyan-400" />
+                                                    <Icon className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
                                                     <span className="truncate">{item.label}</span>
                                                 </a>
                                             </li>
@@ -130,11 +130,11 @@ export default function CvScreen() {
                                         </div>
                                         <div className="flex flex-wrap gap-2 text-xs text-[var(--muted)]">
                                             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-1.5">
-                                                <CalendarDays className="h-3.5 w-3.5 text-fuchsia-400" />
+                                                <CalendarDays className="h-3.5 w-3.5 text-fuchsia-600 dark:text-fuchsia-400" />
                                                 {job.period}
                                             </span>
                                             <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-1.5">
-                                                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                                                <MapPin className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
                                                 {job.location}
                                             </span>
                                         </div>
@@ -145,7 +145,7 @@ export default function CvScreen() {
                                     <ul className="mt-4 grid gap-2.5">
                                         {job.highlights.map((item) => (
                                             <li key={item} className="flex items-start gap-3">
-                                                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-green-400" />
+                                                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-green-600 dark:text-green-400" />
                                                 <span className="text-sm leading-7 text-[var(--text)]">{item}</span>
                                             </li>
                                         ))}
@@ -287,7 +287,7 @@ export default function CvScreen() {
                                                     href={live.href}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="inline-flex items-center gap-1.5 text-[var(--text)] transition hover:text-cyan-400"
+                                                    className="inline-flex items-center gap-1.5 text-[var(--text)] transition hover:text-cyan-700 dark:hover:text-cyan-400"
                                                 >
                                                     <ExternalLink className="h-4 w-4" />
                                                     Live site
@@ -298,7 +298,7 @@ export default function CvScreen() {
                                                     href={code.href}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="ml-4 inline-flex items-center gap-1.5 text-[var(--text)] transition hover:text-cyan-400"
+                                                    className="ml-4 inline-flex items-center gap-1.5 text-[var(--text)] transition hover:text-cyan-700 dark:hover:text-cyan-400"
                                                 >
                                                     <FaGithub className="h-4 w-4" />
                                                     Code

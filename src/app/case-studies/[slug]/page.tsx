@@ -49,9 +49,9 @@ export default async function CaseStudyPage({ params }: Props) {
     const next = caseStudies[(index + 1) % caseStudies.length];
 
     const summary = [
-        { label: "Challenge", text: study.challenge, icon: Target, color: "text-cyan-400" },
-        { label: "Solution", text: study.solution, icon: Lightbulb, color: "text-fuchsia-400" },
-        { label: "Result", text: study.result, icon: Trophy, color: "text-orange-400" },
+        { label: "Challenge", text: study.challenge, icon: Target, color: "text-cyan-600 dark:text-cyan-400" },
+        { label: "Solution", text: study.solution, icon: Lightbulb, color: "text-fuchsia-600 dark:text-fuchsia-400" },
+        { label: "Result", text: study.result, icon: Trophy, color: "text-orange-600 dark:text-orange-400" },
     ];
 
     return (
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: Props) {
                                 <div className="mt-5 grid gap-3">
                                     {study.deliverables.map((item) => (
                                         <div key={item} className="flex items-start gap-3">
-                                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+                                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />
                                             <span className="text-sm text-[var(--text)]">{item}</span>
                                         </div>
                                     ))}

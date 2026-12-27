@@ -114,7 +114,7 @@ export default function Testimonials() {
                                 <div className="min-w-0">
                                     <p className="flex items-center gap-1.5 font-heading text-sm font-bold text-[var(--text)]">
                                         {item.name}
-                                        <BadgeCheck aria-label="Client" className="h-4 w-4 shrink-0 text-cyan-400" />
+                                        <BadgeCheck aria-label="Client" className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
                                     </p>
                                     <p className="truncate text-xs text-[var(--muted)]">
                                         {item.role}
