@@ -10,11 +10,13 @@ import CTACard from "@/components/ui/CTACard";
 import Card from "@/components/ui/Card";
 import Chip from "@/components/ui/Chip";
 import IconBox from "@/components/ui/IconBox";
+import JsonLd from "@/components/ui/JsonLd";
 import Label from "@/components/ui/Label";
 import NextLinkSection from "@/components/ui/NextLinkSection";
 import RainbowPanel from "@/components/ui/RainbowPanel";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { getProject } from "@/data/projects";
+import { caseStudyData } from "@/lib/structuredData";
 import { twoDigits } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,6 +58,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
     return (
         <PageShell>
+            <JsonLd data={caseStudyData(study)} />
             <PageHero
                 eyebrow="Case Study"
                 title={study.title}

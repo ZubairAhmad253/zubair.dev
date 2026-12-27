@@ -12,10 +12,12 @@ import ButtonRow from "@/components/ui/ButtonRow";
 import CTACard from "@/components/ui/CTACard";
 import Card from "@/components/ui/Card";
 import Chip from "@/components/ui/Chip";
+import JsonLd from "@/components/ui/JsonLd";
 import InfoRow from "@/components/ui/InfoRow";
 import Label from "@/components/ui/Label";
 import NextLinkSection from "@/components/ui/NextLinkSection";
 import RainbowPanel from "@/components/ui/RainbowPanel";
+import { projectData } from "@/lib/structuredData";
 import { getProject, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,6 +58,7 @@ export default async function ProjectPage({ params }: Props) {
 
     return (
         <PageShell>
+            <JsonLd data={projectData(project)} />
             <PageHero
                 eyebrow={`Case Study · ${project.category}`}
                 title={project.title}
@@ -180,6 +183,32 @@ export default async function ProjectPage({ params }: Props) {
                     </div>
                 </Container>
             </section>
+
+            {project.gallery && (
+                <section className="py-8 sm:py-12">
+                    <Container>
+                        <div data-gsap-reveal className="mx-auto max-w-6xl">
+                            <Label className="text-center tracking-[0.35em]">Inside the project</Label>
+
+                            {/* The columns follow the image shapes, so both screenshots are equally high */}
+                            <div className="mt-8 grid gap-6 sm:grid-cols-[1.6fr_0.462fr]">
+                                <ImageReveal
+                                    src={`/images/projects/gallery/${project.slug}-desktop.webp`}
+                                    alt={`${project.title}: a section on desktop`}
+                                    className="aspect-[1424/890] rounded-[1.2rem] sm:rounded-[1.8rem]"
+                                    sizes="(max-width: 640px) 92vw, 880px"
+                                />
+                                <ImageReveal
+                                    src={`/images/projects/gallery/${project.slug}-mobile.webp`}
+                                    alt={`${project.title}: on a phone`}
+                                    className="mx-auto aspect-[585/1266] w-3/5 rounded-[1.6rem] sm:w-full sm:rounded-[1.4rem]"
+                                    sizes="(max-width: 640px) 56vw, 260px"
+                                />
+                            </div>
+                        </div>
+                    </Container>
+                </section>
+            )}
 
             <NextLinkSection label="Next Project" title={next.title} href={`/projects/${next.slug}`} />
         </PageShell>
