@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/site";
+import { pageMeta, whatsappLink } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Mail, MessageCircle, Users } from "lucide-react";
@@ -140,7 +140,7 @@ export default async function ServicePage({ params }: Props) {
                                         Send a Message
                                     </GradientButton>
                                     <GradientButton
-                                        href="https://wa.me/97470261822"
+                                        href={whatsappLink()}
                                         variant="secondary"
                                         icon={false}
                                         className="w-full"

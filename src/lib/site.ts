@@ -6,14 +6,26 @@ export const site = {
     locale: "en_US",
     location: "Doha, Qatar",
     email: "zubair.ahmad.mail49@gmail.com",
+    phone: { label: "+974 7026 1822", digits: "97470261822" },
     description:
         "Zubair Ahmad — Full Stack Developer in Doha, Qatar. Premium React & Next.js websites backed by Node.js, Express.js and Python. Support Engineer at Badr Technology LLC (BadrGo).",
     socials: {
         github: "https://github.com/ZubairAhmad253",
         linkedin: "https://www.linkedin.com/in/zubair-ahmad-120294201/",
-        whatsapp: "https://wa.me/97470261822",
     },
 };
+
+/** Opens a new Gmail message addressed to me */
+export function gmailLink(subject = "Website Project Inquiry", body?: string) {
+    const link = `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=${encodeURIComponent(subject)}`;
+    return body ? `${link}&body=${encodeURIComponent(body)}` : link;
+}
+
+/** Opens a WhatsApp chat with me, optionally with a message already typed */
+export function whatsappLink(text?: string) {
+    const link = `https://wa.me/${site.phone.digits}`;
+    return text ? `${link}?text=${encodeURIComponent(text)}` : link;
+}
 
 const shareImage = {
     url: "/opengraph-image",

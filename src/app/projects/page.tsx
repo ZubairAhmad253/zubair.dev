@@ -11,6 +11,7 @@ import ImageReveal from "@/components/ui/ImageReveal";
 import CaseStudies from "@/components/sections/CaseStudies";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import { projects } from "@/data/projects";
+import { shortTitle, twoDigits } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
     title: "Projects",
@@ -58,7 +59,7 @@ export default function ProjectsPage() {
                                         <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-white backdrop-blur-xl">
                                             <span className="rainbow-bg h-2 w-2 rounded-full" />
                                             <span className="font-code text-[10px] uppercase tracking-[0.2em] text-white/80">
-                                                Project 0{index + 1}
+                                                Project {twoDigits(index + 1)}
                                             </span>
                                         </div>
                                     </div>
@@ -66,7 +67,7 @@ export default function ProjectsPage() {
 
                                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                                     <h2 className="font-heading text-xl font-bold text-[var(--text)]">
-                                        {project.title.split(" — ")[0]}
+                                        {shortTitle(project.title)}
                                     </h2>
 
                                     <div className="mt-4 flex flex-1 flex-wrap content-start gap-2">

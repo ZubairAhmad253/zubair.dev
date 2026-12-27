@@ -48,7 +48,7 @@ export const cv = {
   title: "Full Stack Software Engineer",
   contact: [
     { kind: "location", label: "Doha, Qatar" },
-    { kind: "phone", label: "+974 7026 1822", href: "tel:+97470261822" },
+    { kind: "phone", label: site.phone.label, href: `tel:+${site.phone.digits}` },
     { kind: "email", label: site.email, href: `mailto:${site.email}` },
     { kind: "website", label: stripProtocol(site.url), href: site.url },
     { kind: "linkedin", label: stripProtocol(site.socials.linkedin), href: site.socials.linkedin },

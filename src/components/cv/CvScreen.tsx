@@ -20,6 +20,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import { contactIcons } from "@/components/cv/contactIcons";
 import { cv, cvPdfPath } from "@/data/cv";
 import { getProject } from "@/data/projects";
+import { shortTitle } from "@/lib/utils";
 
 // The CV in the website's own style (light / dark theme). The PDF uses CvDocument instead.
 
@@ -281,7 +282,7 @@ export default function CvScreen() {
                                                 </div>
                                             )}
                                             <h3 className="px-5 pt-5 font-heading text-base font-bold text-[var(--text)]">
-                                                {project.name.split(" — ")[0]}
+                                                {shortTitle(project.name)}
                                             </h3>
                                         </Link>
 

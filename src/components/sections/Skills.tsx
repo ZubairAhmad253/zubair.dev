@@ -6,6 +6,7 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import { skills } from "@/data/skills";
+import { twoDigits } from "@/lib/utils";
 
 const skillGroups = [
     {
@@ -82,7 +83,7 @@ export default function Skills() {
                                         </h3>
 
                                         <span className="ml-auto font-code text-xs text-[var(--muted)]">
-                                            0{index + 1}
+                                            {twoDigits(index + 1)}
                                         </span>
                                     </div>
 

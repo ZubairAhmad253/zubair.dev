@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Rocket } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import { gmailLink, whatsappLink } from "@/lib/site";
 
 export default function FinalCTA() {
     return (
@@ -33,7 +34,7 @@ export default function FinalCTA() {
                             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
                                 <GradientButton
                                     magnetic
-                                    href="https://mail.google.com/mail/?view=cm&fs=1&to=zubair.ahmad.mail49@gmail.com&su=Website%20Project%20Inquiry"
+                                    href={gmailLink()}
                                     icon={false}
                                 >
                                     <Mail className="h-4 w-4 shrink-0" />
@@ -42,7 +43,7 @@ export default function FinalCTA() {
 
                                 <GradientButton
                                     magnetic
-                                    href="https://wa.me/97470261822"
+                                    href={whatsappLink()}
                                     variant="secondary"
                                     icon={false}
                                 >

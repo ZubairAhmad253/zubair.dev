@@ -4,7 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import GradientButton from "@/components/ui/GradientButton";
 import { caseStudies } from "@/data/caseStudies";
-
+import { twoDigits } from "@/lib/utils";
 
 export default function CaseStudies() {
     return (
@@ -31,7 +31,7 @@ export default function CaseStudies() {
                                         </div>
 
                                         <span className="font-code text-xs text-[var(--muted)]">
-                                            0{index + 1}
+                                            {twoDigits(index + 1)}
                                         </span>
                                     </div>
 

@@ -9,6 +9,7 @@ import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { getProject } from "@/data/projects";
+import { twoDigits } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -107,7 +108,7 @@ export default async function CaseStudyPage({ params }: Props) {
                                     {study.approach.map((step, stepIndex) => (
                                         <div key={step.title} className="flex gap-4">
                                             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] font-code text-xs font-bold text-[var(--text)]">
-                                                0{stepIndex + 1}
+                                                {twoDigits(stepIndex + 1)}
                                             </span>
                                             <div>
                                                 <p className="font-heading text-base font-bold text-[var(--text)]">
