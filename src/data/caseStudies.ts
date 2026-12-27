@@ -1,95 +1,117 @@
-import { Layers3, Palette, Rocket } from "lucide-react";
+import { Building2, CarFront, FileText } from "lucide-react";
 
+// Real projects only. Results describe what the finished product does, never invented numbers.
 export const caseStudies = [
   {
-    slug: "premium-portfolio-experience",
-    icon: Palette,
-    title: "Premium Portfolio Experience",
-    challenge: "Turn a simple developer profile into a strong personal brand.",
+    slug: "bangash-real-estate",
+    icon: Building2,
+    title: "Bangash Real Estate",
+    challenge:
+      "A property agency in Rawalpindi and Islamabad needed listings that are easy to search, and a way to update them without a developer.",
     solution:
-      "Built a luxury landing experience with gradient identity, animated sections, and clear hire-me messaging.",
-    result: "More professional impression for recruiters and clients.",
+      "Built a fast static website with Astro, plus a private admin panel on Supabase for properties, leads, projects and reviews.",
+    result: "The team can publish its own listings, and the website rebuilds itself with the new content.",
     approach: [
       {
-        title: "Define the story",
-        text: "Decide what the visitor should understand in the first five seconds: who you are, what you build, and why to trust you.",
+        title: "Two products, one system",
+        text: "Visitors need speed and the team needs control. The public site is static, and the admin panel is a separate, private area connected to the same data.",
       },
       {
-        title: "Build a visual identity",
-        text: "Create a signature gradient, typography system, and card style that makes the portfolio instantly recognisable.",
+        title: "Make properties easy to find",
+        text: "Search works by buy or rent, type and location. Every property has its own page with photos, videos and details.",
       },
       {
-        title: "Structure for trust",
-        text: "Order the sections so they answer the client's questions — about, services, projects, process, and contact.",
+        title: "Shorten the path to a conversation",
+        text: "Any listing can be asked about on WhatsApp in one tap. The contact form saves the lead in the admin panel and sends an email.",
       },
       {
-        title: "Add motion and polish",
-        text: "Use scroll reveals, hover effects, and smooth transitions to make the experience feel premium.",
+        title: "Give the team safe access",
+        text: "Separate roles for the owner and for editors. When content changes, the site rebuilds automatically.",
+      },
+      {
+        title: "Build for local search",
+        text: "Area, city and service pages, property guides and a marla calculator answer what local buyers look for.",
       },
     ],
-    deliverables: ["Personal brand direction", "Responsive portfolio website", "Animated sections", "Clear hire-me flow"],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
-    relatedProject: "nexora",
+    deliverables: [
+      "Property website with search",
+      "Admin panel with user roles",
+      "Lead capture by form and WhatsApp",
+      "Local SEO landing pages and guides",
+    ],
+    tech: ["Astro", "TypeScript", "Preact", "Supabase", "Vercel"],
+    relatedProject: "bangash-real-estate",
   },
   {
-    slug: "saas-landing-page-ui",
-    icon: Layers3,
-    title: "SaaS Landing Page UI",
-    challenge: "Create a homepage that explains product value quickly.",
+    slug: "badrgo",
+    icon: CarFront,
+    title: "BadrGo",
+    challenge:
+      "A ride-hailing brand in Qatar needed one website that explains its booking options to riders, recruits drivers and works in English and Arabic.",
     solution:
-      "Designed strong hero copy, feature cards, pricing layout, and smooth scroll animations.",
-    result: "Cleaner product story and higher conversion-focused layout.",
+      "Built a bilingual WordPress site with a section for every booking type, app download buttons, and pages for drivers, support and careers.",
+    result: "Riders and drivers each have a clear path on one live website, in their own language.",
     approach: [
       {
-        title: "Clarify the value",
-        text: "Write a hero headline and supporting line that explain the product's main benefit without jargon.",
+        title: "Separate the audiences",
+        text: "Riders want to book and drivers want to join. Each group has its own path instead of one long page for everyone.",
       },
       {
-        title: "Show, don't tell",
-        text: "Use product visuals and feature cards so visitors can see how the product works.",
+        title: "Explain every way to book",
+        text: "Hourly, monthly and advance bookings, extra stops and pick-ups from Hamad International Airport are each shown as a simple feature.",
       },
       {
-        title: "Guide to action",
-        text: "Place calls to action and a clear pricing layout at the moments visitors are ready to decide.",
+        title: "Treat Arabic as a full version",
+        text: "The Arabic site reads right to left, so the layout follows the language and not only the text.",
       },
       {
-        title: "Polish the flow",
-        text: "Add smooth scroll animations and consistent spacing so the page feels fast and trustworthy.",
+        title: "Answer doubts early",
+        text: "A “Why BadrGo” section, FAQs and support pages cover safety, licensing and common questions.",
       },
     ],
-    deliverables: ["Hero and messaging", "Feature sections", "Pricing layout", "Responsive landing page"],
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    relatedProject: null,
+    deliverables: [
+      "English and Arabic website",
+      "Feature sections for each booking type",
+      "Driver partner sign-up",
+      "Support, careers and FAQ pages",
+    ],
+    tech: ["WordPress", "Elementor", "PHP", "Bilingual EN / AR"],
+    relatedProject: "badrgo",
   },
   {
-    slug: "business-website-redesign",
-    icon: Rocket,
-    title: "Business Website Redesign",
-    challenge: "Replace an outdated website with a modern responsive version.",
+    slug: "kitwise-resume",
+    icon: FileText,
+    title: "Kitwise Resume",
+    challenge: "Most resume builders push sign-ups, add watermarks or lock the PDF download behind a paywall.",
     solution:
-      "Improved spacing, typography, mobile layout, visual hierarchy, and call-to-actions.",
-    result: "Better trust, better mobile experience, and faster navigation.",
+      "Built a free resume builder that runs in the browser: 20 templates, CV import, a live preview and print-ready PDF export.",
+    result: "Anyone can make and download a resume without an account, and their data never leaves the browser.",
     approach: [
       {
-        title: "Audit the old site",
-        text: "Identify where the old design lost trust: weak first impression, poor spacing, and a broken mobile layout.",
+        title: "Private by design",
+        text: "Everything happens on the visitor's own device. There is no account to create and no resume stored on a server.",
       },
       {
-        title: "Rebuild the hierarchy",
-        text: "Restructure sections so services, projects, and proof are easy to find and scan.",
+        title: "Templates for real professions",
+        text: "20 templates follow how recruiters read a resume in fields such as software, healthcare, finance and logistics.",
       },
       {
-        title: "Mobile first",
-        text: "Design every section for small screens first, then scale up to tablet and desktop.",
+        title: "Start from what people already have",
+        text: "An existing PDF or Word CV can be uploaded to fill the editor, using pdf.js and text recognition with Tesseract.js.",
       },
       {
-        title: "Strengthen calls to action",
-        text: "Make contacting the business obvious from every section of the site.",
+        title: "Get the PDF right",
+        text: "Clean page breaks, selectable text that applicant tracking systems can read, and A4, US Letter or Legal paper.",
       },
     ],
-    deliverables: ["Redesigned layout", "Mobile-first responsive build", "Improved CTAs", "Faster navigation"],
-    tech: ["HTML", "CSS", "JavaScript", "Responsive UI"],
-    relatedProject: null,
+    deliverables: [
+      "Resume editor with live preview",
+      "20 field-specific templates",
+      "PDF and Word CV import",
+      "ATS-friendly PDF export",
+    ],
+    tech: ["Astro", "React", "TypeScript", "Tailwind CSS", "pdf.js", "Tesseract.js"],
+    relatedProject: "kitwise-resume",
   },
 ];
 

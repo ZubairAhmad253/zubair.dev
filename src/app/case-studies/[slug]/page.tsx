@@ -59,7 +59,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <PageHero
                 eyebrow="Case Study"
                 title={study.title}
-                description="How I think through a frontend problem — from the goal to the final, polished result."
+                description="How I think through a real problem — from the goal to the final, polished result."
                 backHref="/projects#case-studies"
                 backLabel="All case studies"
             />
