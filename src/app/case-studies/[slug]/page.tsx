@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 eyebrow="Case Study"
                 title={study.title}
                 description="How I think through a frontend problem — from the goal to the final, polished result."
-                backHref="/projects"
+                backHref="/projects#case-studies"
                 backLabel="All case studies"
             />
 

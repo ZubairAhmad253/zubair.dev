@@ -1,5 +1,4 @@
 import { Code, Gauge, MonitorSmartphone, Palette, Rocket, Sparkles, ShieldCheck, Wand2 } from "lucide-react";
-import Container from "@/components/ui/Container";
 import Marquee from "@/components/ui/Marquee";
 
 const items = [
@@ -15,32 +14,23 @@ const items = [
 
 export default function ValueStrip() {
     return (
-        <section className="overflow-hidden py-7">
-            <Container>
-                <div className="relative">
-                    {/* fade edges */}
-                    <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24" />
-                    <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24" />
+        <section>
+            <Marquee className="py-7">
+                {items.map((item) => {
+                    const Icon = item.icon;
 
-                    {/* scrolling strip */}
-                    <Marquee className="gap-5">
-                        {items.map((item) => {
-                            const Icon = item.icon;
-
-                            return (
-                                <div key={item.text} className="rainbow-border rounded-full">
-                                    <div className="flex items-center gap-3 rounded-full bg-[var(--surface)] px-5 py-2 shadow-[var(--shadow-soft)]">
-                                        <span className="rainbow-bg grid h-8 w-8 place-items-center rounded-full shadow-[var(--shadow-glow)]">
-                                            <Icon className="h-4 w-4 text-white" />
-                                        </span>
-                                        <span className="text-sm font-medium text-[var(--muted)]">{item.text}</span>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </Marquee>
-                </div>
-            </Container>
+                    return (
+                        <div key={item.text} className="rainbow-border rounded-full">
+                            <div className="flex items-center gap-3 rounded-full bg-[var(--surface)] px-5 py-2 shadow-[var(--shadow-soft)]">
+                                <span className="rainbow-bg grid h-8 w-8 place-items-center rounded-full shadow-[var(--shadow-glow)]">
+                                    <Icon className="h-4 w-4 text-white" />
+                                </span>
+                                <span className="text-sm font-medium text-[var(--muted)]">{item.text}</span>
+                            </div>
+                        </div>
+                    );
+                })}
+            </Marquee>
         </section>
     );
 }

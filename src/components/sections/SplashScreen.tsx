@@ -110,7 +110,11 @@ export default function SplashScreen() {
 
                     {/* Content */}
                     <motion.div
-                        animate={exiting ? { opacity: 0, scale: 0.94, filter: "blur(6px)" } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
+                        animate={
+                            exiting
+                                ? { opacity: 0, scale: 0.94, filter: "blur(6px)" }
+                                : { opacity: 1, scale: 1, filter: "blur(0px)" }
+                        }
                         transition={{ duration: 0.35, ease: "easeIn" }}
                         className="relative flex h-full flex-col items-center justify-center px-6 text-center"
                     >
@@ -156,7 +160,9 @@ export default function SplashScreen() {
                         </motion.div>
 
                         {/* Name, letter by letter */}
-                        <h1
+                        {/* Not a heading: the hero has the page's h1 */}
+                        <p
+                            role="img"
                             aria-label={NAME}
                             className="relative mt-9 flex h-12 items-center font-display text-[1.7rem] leading-none text-[var(--text)] sm:h-14 sm:text-4xl"
                         >
@@ -172,7 +178,7 @@ export default function SplashScreen() {
                                     {char === " " ? " " : char}
                                 </motion.span>
                             ))}
-                        </h1>
+                        </p>
 
                         <motion.p
                             initial={{ opacity: 0, letterSpacing: "0.6em" }}
@@ -198,11 +204,7 @@ export default function SplashScreen() {
                             </div>
 
                             <div className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-soft)]">
-                                <div
-                                    ref={barRef}
-                                    className="rainbow-bg h-full rounded-full"
-                                    style={{ width: "0%" }}
-                                />
+                                <div ref={barRef} className="rainbow-bg h-full rounded-full" style={{ width: "0%" }} />
                             </div>
                         </motion.div>
 

@@ -59,9 +59,12 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
         };
     }, []);
 
-    // New page: start at the top
+    // New page: start at the top, or at the linked section (e.g. /projects#case-studies)
     useEffect(() => {
-        lenis?.scrollTo(0, { immediate: true });
+        const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+        // Measure the new page first, otherwise the scroll is limited to the previous page's height
+        lenis?.resize();
+        lenis?.scrollTo(target ?? 0, { immediate: true });
     }, [pathname]);
 
     return <>{children}</>;

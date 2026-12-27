@@ -106,7 +106,7 @@ export default function Skills() {
             </Container>
 
             <div className="mt-16 overflow-hidden border-y border-[var(--border)] py-5">
-                <Marquee duration={26} className="gap-4 px-4">
+                <Marquee duration={26} trackClassName="gap-4 pr-4">
                     {marqueeSkills.map((item) => (
                         <div key={item} className="rainbow-border rounded-full">
                             <span className="block rounded-full bg-[var(--surface)] px-5 py-2.5 font-code text-xs font-medium text-[var(--muted)] shadow-[var(--shadow-soft)]">
