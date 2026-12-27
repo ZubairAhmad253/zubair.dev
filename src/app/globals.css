@@ -376,6 +376,11 @@ section {
   animation-play-state: paused !important;
 }
 
+/* Splash already seen in this tab (set by an inline script before the first paint) */
+[data-splash-seen] [data-splash] {
+  display: none;
+}
+
 /* Hero slider progress */
 @keyframes heroProgress {
   from {

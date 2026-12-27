@@ -4,9 +4,11 @@ import localFont from "next/font/local";
 import "./globals.css";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import GSAPProvider from "@/components/providers/GSAPProvider";
+import MotionProvider from "@/components/providers/MotionProvider";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import ParallaxBackground from "@/components/ui/ParallaxBackground";
 import { site } from "@/lib/site";
+import { splashSeenScript } from "@/lib/splash";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -90,14 +92,18 @@ export default function RootLayout({
       <body
         className={`${jakarta.variable} ${sora.variable} ${varino.variable} ${jetBrainsMono.variable}`}
       >
+        {/* Runs before the first paint, so a returning visitor never sees the splash flash */}
+        <script dangerouslySetInnerHTML={{ __html: splashSeenScript }} />
         <ThemeProvider>
-          <SmoothScrollProvider>
-            <GSAPProvider>
-              <div className="site-background" />
-              <ParallaxBackground />
-              {children}
-            </GSAPProvider>
-          </SmoothScrollProvider>
+          <MotionProvider>
+            <SmoothScrollProvider>
+              <GSAPProvider>
+                <div className="site-background" />
+                <ParallaxBackground />
+                {children}
+              </GSAPProvider>
+            </SmoothScrollProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

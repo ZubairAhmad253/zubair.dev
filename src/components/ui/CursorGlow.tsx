@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useMotionValue, useSpring } from "framer-motion";
+import * as m from "framer-motion/m";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 const FINE_POINTER = "(pointer: fine)";
@@ -61,7 +62,7 @@ export default function CursorGlow() {
     // Layered radial gradients look like the old blurred glow, but without
     // repainting a 120px CSS blur filter on every mouse move
     return (
-        <motion.div
+        <m.div
             aria-hidden="true"
             style={{
                 x: smoothX,

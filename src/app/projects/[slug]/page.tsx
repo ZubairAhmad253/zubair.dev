@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
                             parallax
                             src={project.image}
                             alt={project.title}
-                            priority
+                            preload
                             className="aspect-video rounded-[1.8rem]"
                             imageClassName="object-cover object-top"
                             sizes="(max-width: 1200px) 94vw, 1150px"

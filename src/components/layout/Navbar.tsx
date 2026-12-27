@@ -14,7 +14,8 @@ import {
     UserRound,
     X,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import Container from "@/components/ui/Container";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import GradientButton from "@/components/ui/GradientButton";
@@ -93,7 +94,7 @@ export default function Navbar() {
         >
             <AnimatePresence>
                 {open && (
-                    <motion.button
+                    <m.button
                         type="button"
                         aria-label="Close menu"
                         onClick={close}
@@ -107,7 +108,7 @@ export default function Navbar() {
             </AnimatePresence>
 
             <Container>
-                <motion.nav
+                <m.nav
                     initial={{ opacity: 0, y: -18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, ease: "easeOut" }}
@@ -156,7 +157,7 @@ export default function Navbar() {
                                 </GradientButton>
                             </div>
 
-                            <motion.button
+                            <m.button
                                 whileTap={{ scale: 0.92 }}
                                 onClick={() => setOpen((prev) => !prev)}
                                 className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-soft)] lg:hidden"
@@ -164,14 +165,14 @@ export default function Navbar() {
                                 aria-expanded={open}
                             >
                                 {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                            </motion.button>
+                            </m.button>
                         </div>
                     </div>
-                </motion.nav>
+                </m.nav>
 
                 <AnimatePresence>
                     {open && (
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, y: -14, scale: 0.98 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -14, scale: 0.98 }}
@@ -246,7 +247,7 @@ export default function Navbar() {
                                     </GradientButton>
                                 </div>
                             </div>
-                        </motion.div>
+                        </m.div>
                     )}
                 </AnimatePresence>
             </Container>
