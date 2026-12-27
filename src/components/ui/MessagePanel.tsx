@@ -12,7 +12,7 @@ type MessagePanelProps = {
     children: React.ReactNode;
 };
 
-/** Centred full-page message used by the 404 and error pages */
+/** Centred full-page message, used by the 404 page */
 export default function MessagePanel({ icon, code, title, text, children }: MessagePanelProps) {
     return (
         <section className="py-20 sm:py-32">
