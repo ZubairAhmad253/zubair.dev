@@ -1,8 +1,13 @@
+import type { ProjectGroup } from "@/data/projectGroups";
+
 type ProjectData = {
   slug: string;
   title: string;
   category: string;
   image: string;
+  /** Needs two files in public/images/projects/gallery: <slug>-desktop.webp (1424×890) and <slug>-mobile.webp (585×1266) */
+  gallery?: boolean;
+  group: ProjectGroup;
   description: string;
   problem: string;
   solution: string;
@@ -20,6 +25,8 @@ export const projects: ProjectData[] = [
     title: "Alright Tech — Software Company Website",
     category: "Company / Tech Services",
     image: "/images/projects/alrighttech.webp",
+    gallery: true,
+    group: "react",
     description:
       "A modern website for a software company offering Gen AI, Web 3.0, blockchain, serverless cloud, full-stack and SaaS development — plus tech courses with online enrollment.",
     problem:
@@ -46,6 +53,8 @@ export const projects: ProjectData[] = [
     title: "BadrGo — Ride-Hailing Platform Website",
     category: "Badr Technology LLC · Ride-Hailing",
     image: "/images/projects/badrgo.webp",
+    gallery: true,
+    group: "cms",
     description:
       "The bilingual (English / Arabic) website for BadrGo, a ride-hailing app in Qatar — built while working at Badr Technology LLC, the company behind BadrGo. Covers rides, hourly and monthly bookings, airport pick-ups, driver sign-up and support.",
     problem:
@@ -73,6 +82,8 @@ export const projects: ProjectData[] = [
     title: "Bangash Real Estate — Property Website & Admin Panel",
     category: "Real Estate / Full Stack",
     image: "/images/projects/bangash-real-estate.webp",
+    gallery: true,
+    group: "app",
     description:
       "The official website of Bangash Real Estate & Builders in Rawalpindi and Islamabad — houses, flats and plots for sale and rent, construction services, and a custom admin panel to manage it all.",
     problem:
@@ -99,6 +110,8 @@ export const projects: ProjectData[] = [
     title: "Bloom Cypher — IT Services & Training Platform",
     category: "IT Services / EdTech",
     image: "/images/projects/bloomcypher.webp",
+    gallery: true,
+    group: "react",
     description:
       "A website for Bloom Cypher, an IT company that builds apps, websites and AI tools for clients worldwide — and runs practical tech courses and internships in Rawalpindi.",
     problem:
@@ -125,6 +138,8 @@ export const projects: ProjectData[] = [
     title: "Y.E.L Landscaping — Landscaping & Interlocking Website",
     category: "Business / Home Services",
     image: "/images/projects/yel.webp",
+    gallery: true,
+    group: "react",
     description:
       "A multi-page website for Y.E.L Landscaping & Interlocking — showcasing patios, driveways, landscape design, lighting, pools and carpentry, with a project gallery, reviews and quote requests.",
     problem:
@@ -150,6 +165,8 @@ export const projects: ProjectData[] = [
     title: "Photo to Video — AI Video Maker",
     category: "AI / Web App",
     image: "/images/projects/photo-to-video.webp",
+    gallery: true,
+    group: "app",
     description:
       "An AI web app that turns a photo and a few lines of text into a narrated video — each sentence becomes a scene with voice-over, moving shots and captions.",
     problem:
@@ -175,6 +192,8 @@ export const projects: ProjectData[] = [
     title: "Nexora — Premium Portfolio Template",
     category: "Portfolio Template",
     image: "/images/projects/nexora.webp",
+    gallery: true,
+    group: "react",
     description:
       "A premium animated portfolio template for developers, freelancers, agencies, and creators who want to sell their services through story, trust, and high-end UI.",
     problem:
@@ -202,6 +221,8 @@ export const projects: ProjectData[] = [
     title: "AVATARé — Vertical SaaS Fintech & Insurtech Platform",
     category: "Fintech / Insurtech · WordPress",
     image: "/images/projects/avatare-marketing.webp",
+    gallery: true,
+    group: "cms",
     description:
       "The public marketing site for AVATARé, a vertical SaaS company that provides the banking, compliance and payments infrastructure behind regulated fintech and insurtech products.",
     problem:
@@ -228,6 +249,8 @@ export const projects: ProjectData[] = [
     title: "Companion Animal Health — Veterinary Laser Therapy & Regenerative Medicine",
     category: "Healthcare / Veterinary MedTech · HubSpot CMS",
     image: "/images/projects/companion-animal-health.webp",
+    gallery: true,
+    group: "cms",
     description:
       "The website for Companion Animal Health, a division of Enovis, showcasing its veterinary laser therapy, regenerative medicine and diagnostic systems for clinics and hospitals.",
     problem:
@@ -253,6 +276,8 @@ export const projects: ProjectData[] = [
     title: "Kitwise Resume — Free Online Resume Builder",
     category: "Web App / Productivity",
     image: "/images/projects/kitwise-resume.webp",
+    gallery: true,
+    group: "app",
     description:
       "A free resume builder with 20 field-specific templates, CV import and print-ready PDF export — no sign-up, no watermark, and everything stays in the browser.",
     problem:
@@ -280,6 +305,8 @@ export const projects: ProjectData[] = [
     title: "Kitwise Calc — All-in-One Online Calculators",
     category: "Web App / Utilities",
     image: "/images/projects/kitwise-calc.webp",
+    gallery: true,
+    group: "app",
     description:
       "A free calculator platform with 111+ calculators for finance, math, health, conversions, dates and everyday life — instant answers with a clear explanation of each result.",
     problem:

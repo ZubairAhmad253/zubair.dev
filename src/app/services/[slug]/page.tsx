@@ -11,9 +11,11 @@ import ButtonRow from "@/components/ui/ButtonRow";
 import Card from "@/components/ui/Card";
 import Chip from "@/components/ui/Chip";
 import IconBox from "@/components/ui/IconBox";
+import JsonLd from "@/components/ui/JsonLd";
 import InfoRow from "@/components/ui/InfoRow";
 import Label from "@/components/ui/Label";
 import RainbowPanel from "@/components/ui/RainbowPanel";
+import { serviceData } from "@/lib/structuredData";
 import { getService, services } from "@/data/services";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,6 +56,7 @@ export default async function ServicePage({ params }: Props) {
 
     return (
         <PageShell>
+            <JsonLd data={serviceData(service)} />
             <PageHero
                 eyebrow="Service"
                 title={service.title}

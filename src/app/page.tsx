@@ -1,4 +1,5 @@
-import { site } from "@/lib/site";
+import { homeData } from "@/lib/structuredData";
+import JsonLd from "@/components/ui/JsonLd";
 import PageShell from "@/components/layout/PageShell";
 import SplashScreen from "@/components/sections/SplashScreen";
 import Hero from "@/components/sections/Hero";
@@ -11,42 +12,11 @@ import TechStack from "@/components/sections/TechStack";
 import Testimonials from "@/components/sections/Testimonials";
 import FinalCTA from "@/components/sections/FinalCTA";
 
-// Structured data so search engines understand who this site is about
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${site.url}/#person`,
-      name: site.name,
-      jobTitle: site.role,
-      url: site.url,
-      email: `mailto:${site.email}`,
-      address: { "@type": "PostalAddress", addressLocality: "Doha", addressCountry: "QA" },
-      worksFor: { "@type": "Organization", name: "Badr Technology LLC", url: "https://badrgo.com/qa/" },
-      knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Express.js", "Python", "Web Development"],
-      sameAs: [site.socials.github, site.socials.linkedin],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
-      name: `${site.name} — ${site.role}`,
-      description: site.description,
-      publisher: { "@id": `${site.url}/#person` },
-      inLanguage: "en",
-    },
-  ],
-};
-
 export default function HomePage() {
   return (
     <>
       <SplashScreen />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homeData()} />
 
       <PageShell>
         <Hero />
