@@ -1,16 +1,21 @@
 import gsap from "gsap";
 
+// Many cards also have a CSS transition for hover. While GSAP animates them that transition would restart
+// on every frame, so it is off during the reveal and everything inline is removed at the end.
+const duringReveal = { transition: "none" };
+const afterReveal = { clearProps: "opacity,transform,scale,transition" };
+
 /** One-time animations when elements scroll into view. Call inside a gsap.context. */
 export function createScrollReveals() {
-    // Fade up + un-blur
+    // Fade up
     gsap.utils.toArray<HTMLElement>("[data-gsap-reveal]").forEach((item) => {
         gsap.fromTo(
             item,
-            { opacity: 0, y: 44, filter: "blur(10px)" },
+            { ...duringReveal, opacity: 0, y: 44 },
             {
                 opacity: 1,
                 y: 0,
-                filter: "blur(0px)",
+                ...afterReveal,
                 duration: 1,
                 ease: "power3.out",
                 scrollTrigger: { trigger: item, start: "top 86%", once: true },
@@ -24,12 +29,12 @@ export function createScrollReveals() {
 
         gsap.fromTo(
             items,
-            { opacity: 0, y: 38, scale: 0.96, filter: "blur(10px)" },
+            { ...duringReveal, opacity: 0, y: 38, scale: 0.96 },
             {
                 opacity: 1,
                 y: 0,
                 scale: 1,
-                filter: "blur(0px)",
+                ...afterReveal,
                 duration: 0.9,
                 stagger: 0.08,
                 ease: "power3.out",

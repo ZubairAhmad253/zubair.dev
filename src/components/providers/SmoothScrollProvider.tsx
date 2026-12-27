@@ -31,7 +31,7 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
         // Mouse/trackpad only: phones keep native momentum scrolling (and save battery)
         if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
-        const instance = new Lenis({ lerp: 0.1, syncTouch: false, anchors: true });
+        const instance = new Lenis({ lerp: 0.16, syncTouch: false, anchors: true });
         lenis = instance;
 
         // Keep GSAP scroll animations in sync with the smoothed scroll position

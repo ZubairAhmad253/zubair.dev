@@ -359,7 +359,7 @@ section {
 
 /* Page fade when navigating between pages */
 .page-enter {
-  animation: pageEnter 0.55s ease both;
+  animation: pageEnter 0.55s ease backwards;
 }
 
 @keyframes pageEnter {
@@ -382,6 +382,23 @@ section {
 /* Splash already seen in this tab (set by an inline script before the first paint) */
 [data-splash-seen] [data-splash] {
   display: none;
+}
+
+/* While the page is scrolling, gradients hold still: repainting dozens of them on every
+   frame is what makes scrolling stutter. They continue as soon as it stops.
+   (Lenis sets the class on <html>.) */
+.lenis-scrolling :is(.rainbow-bg, .rainbow-text, .rainbow-border, .hero-orb) {
+  animation-play-state: paused;
+}
+
+/* Layers that move with the scroll live on the graphics card */
+@media (min-width: 1024px) and (pointer: fine) {
+  [data-parallax-fixed],
+  [data-parallax-img],
+  [data-watermark],
+  [data-scroll-out] {
+    will-change: transform;
+  }
 }
 
 /* Hero slider progress */
@@ -513,7 +530,8 @@ section {
 /* 3D tilt cards keep their children crisp */
 [data-tilt] {
   transform-style: preserve-3d;
-  will-change: transform;
+  /* GSAP animates the tilt; the hover transition must not follow it */
+  transition-property: translate, border-color, box-shadow;
 }
 
 @media (prefers-reduced-motion: reduce) {
