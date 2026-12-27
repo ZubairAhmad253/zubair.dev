@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/site";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
 import GradientButton from "@/components/ui/GradientButton";
+import ButtonRow from "@/components/ui/ButtonRow";
 import Services from "@/components/sections/Services";
 import Process from "@/components/sections/Process";
 import FinalCTA from "@/components/sections/FinalCTA";
@@ -26,12 +27,12 @@ export default function ServicesPage() {
                 }
                 description="Full stack services — from premium interfaces to reliable backends — designed to create modern, responsive, high-quality web experiences."
             >
-                <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <ButtonRow>
                     <GradientButton href="/contact">Start a Project</GradientButton>
                     <GradientButton href="/projects" variant="secondary">
                         See My Work
                     </GradientButton>
-                </div>
+                </ButtonRow>
             </PageHero>
 
             <Services hideHeading />

@@ -10,6 +10,9 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ImageReveal from "@/components/ui/ImageReveal";
 import GradientButton from "@/components/ui/GradientButton";
+import IconBox from "@/components/ui/IconBox";
+import InfoRow from "@/components/ui/InfoRow";
+import Label from "@/components/ui/Label";
 
 const beforePoints = [
     "Weak first impression",
@@ -45,9 +48,7 @@ export default function BeforeAfter() {
                         <div className="h-full rounded-[2.4rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)]">
                             <div className="mb-5 flex items-center justify-between">
                                 <div>
-                                    <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                        Before
-                                    </p>
+                                    <Label>Before</Label>
                                     <h3 className="mt-2 font-heading text-2xl font-black text-[var(--text)]">
                                         Basic website
                                     </h3>
@@ -74,13 +75,12 @@ export default function BeforeAfter() {
 
                             <div className="mt-6 grid gap-3">
                                 {beforePoints.map((point) => (
-                                    <div
+                                    <InfoRow
                                         key={point}
-                                        className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3"
+                                        icon={<XCircle className="h-4 w-4 shrink-0 text-red-400" />}
                                     >
-                                        <XCircle className="h-4 w-4 shrink-0 text-red-400" />
-                                        <span className="text-sm text-[var(--muted)]">{point}</span>
-                                    </div>
+                                        {point}
+                                    </InfoRow>
                                 ))}
                             </div>
                         </div>
@@ -97,17 +97,13 @@ export default function BeforeAfter() {
                             <div className="h-full rounded-[2.35rem] bg-[var(--surface)] p-5 shadow-[var(--shadow-glow)]">
                                 <div className="mb-5 flex items-center justify-between">
                                     <div>
-                                        <p className="font-code text-xs uppercase tracking-[0.3em] text-[var(--muted)]">
-                                            After
-                                        </p>
+                                        <Label>After</Label>
                                         <h3 className="mt-2 font-heading text-2xl font-black text-[var(--text)]">
                                             Premium website
                                         </h3>
                                     </div>
 
-                                    <span className="rainbow-bg grid h-11 w-11 place-items-center rounded-2xl shadow-[var(--shadow-glow)]">
-                                        <Sparkles className="h-5 w-5 text-white" />
-                                    </span>
+                                    <IconBox icon={Sparkles} size="sm" />
                                 </div>
 
                                 <ImageReveal
@@ -126,15 +122,13 @@ export default function BeforeAfter() {
 
                                 <div className="mt-6 grid gap-3">
                                     {afterPoints.map((point) => (
-                                        <div
-                                            key={point}
-                                            className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-3"
-                                        >
-                                            <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
-                                            <span className="text-sm font-medium text-[var(--text)]">
-                                                {point}
-                                            </span>
-                                        </div>
+                                        <InfoRow
+                                        key={point}
+                                        icon={<CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />}
+                                        textClassName="font-medium text-[var(--text)]"
+                                    >
+                                        {point}
+                                    </InfoRow>
                                     ))}
                                 </div>
 

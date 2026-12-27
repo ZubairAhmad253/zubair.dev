@@ -9,6 +9,7 @@ import {
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
+import FeatureCardHeading from "@/components/ui/FeatureCardHeading";
 
 const reasons = [
     {
@@ -59,35 +60,17 @@ export default function WhyHireMe() {
                     className="mt-10 grid sm:mt-14 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                     data-gsap-stagger
                 >
-                    {reasons.map((reason) => {
-                        const Icon = reason.icon;
-
-                        return (
+                    {reasons.map((reason) => (
                             <div key={reason.title} data-gsap-item>
                                 <GlassCard className="group h-full rounded-[2rem] p-5 sm:p-6">
-                                    <div className="flex items-center gap-4 sm:mb-6 sm:justify-between">
-                                        <div className="rainbow-bg grid h-11 w-11 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)] sm:h-12 sm:w-12">
-                                            <Icon className="h-5 w-5 text-white" />
-                                        </div>
-
-                                        <h3 className="font-heading text-lg font-bold text-[var(--text)] sm:hidden">
-                                            {reason.title}
-                                        </h3>
-
-                                        <span className="hidden h-px w-16 bg-gradient-to-r from-transparent via-[var(--border-strong)] to-transparent transition group-hover:w-24 sm:block" />
-                                    </div>
-
-                                    <h3 className="hidden font-heading text-lg font-bold text-[var(--text)] sm:block">
-                                        {reason.title}
-                                    </h3>
+                                    <FeatureCardHeading icon={reason.icon} title={reason.title} />
 
                                     <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                                         {reason.text}
                                     </p>
                                 </GlassCard>
                             </div>
-                        );
-                    })}
+                    ))}
                 </div>
             </Container>
         </section>

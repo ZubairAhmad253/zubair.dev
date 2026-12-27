@@ -17,6 +17,9 @@ import {
 import { FaGithub } from "react-icons/fa";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import Card from "@/components/ui/Card";
+import Chip from "@/components/ui/Chip";
+import StatusBadge from "@/components/ui/StatusBadge";
 import { contactIcons } from "@/components/cv/contactIcons";
 import { cv, cvPdfPath } from "@/data/cv";
 import { getProject } from "@/data/projects";
@@ -41,25 +44,6 @@ function CardHeading({
     );
 }
 
-function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-    return (
-        <div
-            data-gsap-reveal
-            className={`rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] sm:p-8 ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
-
-function Chip({ children }: { children: React.ReactNode }) {
-    return (
-        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-1.5 font-code text-xs text-[var(--muted)]">
-            {children}
-        </span>
-    );
-}
-
 export default function CvScreen() {
     return (
         <section className="pb-16 sm:pb-24 print:hidden">
@@ -71,13 +55,7 @@ export default function CvScreen() {
 
                         <div className="relative grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center">
                             <div>
-                                <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-400/25 bg-green-400/10 px-3 py-1 text-xs font-semibold text-green-400">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
-                                    </span>
-                                    Open to opportunities
-                                </span>
+                                <StatusBadge className="mb-4">Open to opportunities</StatusBadge>
 
                                 <h2 className="font-display text-2xl text-[var(--text)] sm:text-3xl">{cv.name}</h2>
                                 <p className="mt-3 font-heading text-lg font-bold">
@@ -128,7 +106,7 @@ export default function CvScreen() {
 
                 <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_340px]">
                     {/* Experience timeline */}
-                    <Card>
+                    <Card data-gsap-reveal className="sm:p-8">
                         <CardHeading icon={BriefcaseBusiness}>Experience</CardHeading>
 
                         <ol className="relative">
@@ -178,7 +156,7 @@ export default function CvScreen() {
                     </Card>
 
                     <aside className="grid gap-8">
-                        <Card>
+                        <Card data-gsap-reveal className="sm:p-8">
                             <CardHeading icon={Code2}>Skills</CardHeading>
                             <div className="grid gap-5">
                                 {cv.skills.map((group) => (
@@ -188,7 +166,9 @@ export default function CvScreen() {
                                         </p>
                                         <div className="flex flex-wrap gap-2">
                                             {group.items.map((item) => (
-                                                <Chip key={item}>{item}</Chip>
+                                                <Chip key={item} className="px-3 py-1.5">
+                                                    {item}
+                                                </Chip>
                                             ))}
                                         </div>
                                     </div>
@@ -196,21 +176,21 @@ export default function CvScreen() {
                             </div>
                         </Card>
 
-                        <Card>
+                        <Card data-gsap-reveal className="sm:p-8">
                             <CardHeading icon={GraduationCap}>Education</CardHeading>
                             {cv.education.map((item) => (
                                 <div key={item.degree}>
                                     <p className="font-heading font-bold text-[var(--text)]">{item.degree}</p>
                                     <p className="mt-1 text-sm text-[var(--muted)]">{item.school}</p>
                                     <div className="mt-3 flex flex-wrap gap-2">
-                                        <Chip>{item.period}</Chip>
-                                        <Chip>{item.detail}</Chip>
+                                        <Chip className="px-3 py-1.5">{item.period}</Chip>
+                                        <Chip className="px-3 py-1.5">{item.detail}</Chip>
                                     </div>
                                 </div>
                             ))}
                         </Card>
 
-                        <Card>
+                        <Card data-gsap-reveal className="sm:p-8">
                             <CardHeading icon={Award}>Certifications</CardHeading>
                             <ul className="grid gap-3">
                                 {cv.certifications.map((item) => (
@@ -227,7 +207,7 @@ export default function CvScreen() {
                             </ul>
                         </Card>
 
-                        <Card>
+                        <Card data-gsap-reveal className="sm:p-8">
                             <CardHeading icon={Languages}>Languages</CardHeading>
                             <ul className="grid gap-2 text-sm">
                                 {cv.languages.map((item) => (
@@ -256,7 +236,7 @@ export default function CvScreen() {
 
                 {/* Projects */}
                 <div className="mt-8">
-                    <Card>
+                    <Card data-gsap-reveal className="sm:p-8">
                         <CardHeading icon={FolderGit2}>Projects</CardHeading>
 
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

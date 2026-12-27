@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/ui/PageHero";
 import GradientButton from "@/components/ui/GradientButton";
+import ButtonRow from "@/components/ui/ButtonRow";
 import CvScreen from "@/components/cv/CvScreen";
 import CvDocument from "@/components/cv/CvDocument";
 import { cvPdfPath } from "@/data/cv";
@@ -28,7 +29,7 @@ export default function CvPage() {
                     }
                     description="Experience, skills and projects at a glance — download the PDF for a print-ready copy."
                 >
-                    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <ButtonRow>
                         <GradientButton href={cvPdfPath} download icon={false}>
                             <Download className="h-4 w-4 shrink-0" />
                             Download PDF
@@ -36,7 +37,7 @@ export default function CvPage() {
                         <GradientButton href="/contact" variant="secondary">
                             Contact Me
                         </GradientButton>
-                    </div>
+                    </ButtonRow>
                 </PageHero>
             </div>
 

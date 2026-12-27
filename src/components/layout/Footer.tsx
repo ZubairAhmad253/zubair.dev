@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
-import { socials } from "@/data/socials";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { gmailLink, whatsappLink } from "@/lib/site";
 
 const footerLinks = [
@@ -53,25 +53,7 @@ export default function Footer() {
                             Currently a Support Engineer at Badr Technology LLC (BadrGo), Qatar.
                         </p>
 
-                        <div className="mt-6 flex flex-wrap gap-3">
-                            {socials.map((social) => {
-                                const Icon = social.icon;
-
-                                return (
-                                    <a
-                                        key={social.label}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        aria-label={social.label}
-                                        className="group relative grid h-11 w-11 place-items-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] shadow-[var(--shadow-soft)] transition hover:text-white hover:shadow-[var(--shadow-glow)]"
-                                    >
-                                        <span className="rainbow-bg absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                                        <Icon className="relative h-5 w-5" />
-                                    </a>
-                                );
-                            })}
-                        </div>
+                        <SocialLinks className="mt-6" />
                     </div>
 
                     <div>

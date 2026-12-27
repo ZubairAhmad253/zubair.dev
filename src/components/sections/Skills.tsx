@@ -1,10 +1,10 @@
-"use client";
-
 import { Code2, Server, PenTool, Wrench, BadgeCheck } from "lucide-react";
-import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
+import Chip from "@/components/ui/Chip";
+import FeatureCardHeading from "@/components/ui/FeatureCardHeading";
+import Marquee from "@/components/ui/Marquee";
 import { skills } from "@/data/skills";
 import { twoDigits } from "@/lib/utils";
 
@@ -67,29 +67,10 @@ export default function Skills() {
                     className="mt-10 grid sm:mt-14 gap-6 md:grid-cols-2 lg:grid-cols-4"
                     data-gsap-stagger
                 >
-                    {skillGroups.map((group, index) => {
-                        const Icon = group.icon;
-
-                        return (
+                    {skillGroups.map((group, index) => (
                             <div key={group.title} data-gsap-item>
                                 <GlassCard className="h-full rounded-[2rem] p-5 sm:p-6">
-                                    <div className="flex items-center gap-4 sm:mb-6 sm:justify-between">
-                                        <div className="rainbow-bg grid h-11 w-11 shrink-0 place-items-center rounded-2xl shadow-[var(--shadow-glow)] sm:h-12 sm:w-12">
-                                            <Icon className="h-5 w-5 text-white" />
-                                        </div>
-
-                                        <h3 className="font-heading text-lg font-bold text-[var(--text)] sm:hidden">
-                                            {group.title}
-                                        </h3>
-
-                                        <span className="ml-auto font-code text-xs text-[var(--muted)]">
-                                            {twoDigits(index + 1)}
-                                        </span>
-                                    </div>
-
-                                    <h3 className="hidden font-heading text-lg font-bold text-[var(--text)] sm:block">
-                                        {group.title}
-                                    </h3>
+                                    <FeatureCardHeading icon={group.icon} title={group.title} number={twoDigits(index + 1)} />
 
                                     <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                                         {group.note}
@@ -97,18 +78,14 @@ export default function Skills() {
 
                                     <div className="mt-6 flex flex-wrap gap-2">
                                         {group.items.map((item) => (
-                                            <span
-                                                key={item}
-                                                className="rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]"
-                                            >
+                                            <Chip key={item} mono={false} className="px-3 py-1.5 font-medium">
                                                 {item}
-                                            </span>
+                                            </Chip>
                                         ))}
                                     </div>
                                 </GlassCard>
                             </div>
-                        );
-                    })}
+                    ))}
                 </div>
 
                 <div className="mt-12 grid gap-4 md:grid-cols-3" data-gsap-stagger>
@@ -130,14 +107,10 @@ export default function Skills() {
             </Container>
 
             <div className="mt-16 overflow-hidden border-y border-[var(--border)] py-5">
-                <motion.div
-                    animate={{ x: ["0%", "-50%"] }}
-                    transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-                    className="flex min-w-max gap-4 px-4"
-                >
-                    {[...marqueeSkills, ...marqueeSkills].map((item, index) => (
+                <Marquee duration={26} className="gap-4 px-4">
+                    {marqueeSkills.map((item) => (
                         <div
-                            key={`${item}-${index}`}
+                            key={item}
                             className="rainbow-border rounded-full"
                         >
                             <span className="block rounded-full bg-[var(--surface)] px-5 py-2.5 font-code text-xs font-medium text-[var(--muted)] shadow-[var(--shadow-soft)]">
@@ -145,7 +118,7 @@ export default function Skills() {
                             </span>
                         </div>
                     ))}
-                </motion.div>
+                </Marquee>
             </div>
         </section>
     );

@@ -3,6 +3,8 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import GradientButton from "@/components/ui/GradientButton";
+import IconBox from "@/components/ui/IconBox";
+import Label from "@/components/ui/Label";
 import { caseStudies } from "@/data/caseStudies";
 import { twoDigits } from "@/lib/utils";
 
@@ -19,16 +21,11 @@ export default function CaseStudies() {
                 </div>
 
                 <div className="mt-10 grid sm:mt-14 gap-6 lg:grid-cols-3" data-gsap-stagger>
-                    {caseStudies.map((item, index) => {
-                        const Icon = item.icon;
-
-                        return (
+                    {caseStudies.map((item, index) => (
                             <div key={item.title} data-gsap-item>
                                 <GlassCard className="group h-full overflow-hidden">
                                     <div className="mb-6 flex items-center justify-between">
-                                        <div className="rainbow-bg grid h-14 w-14 place-items-center rounded-2xl shadow-[var(--shadow-glow)]">
-                                            <Icon className="h-6 w-6 text-white" />
-                                        </div>
+                                        <IconBox icon={item.icon} size="lg" />
 
                                         <span className="font-code text-xs text-[var(--muted)]">
                                             {twoDigits(index + 1)}
@@ -41,18 +38,14 @@ export default function CaseStudies() {
 
                                     <div className="mt-6 space-y-5">
                                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                            <p className="font-code text-xs uppercase tracking-[0.25em] text-[var(--muted)]">
-                                                Challenge
-                                            </p>
+                                            <Label className="tracking-[0.25em]">Challenge</Label>
                                             <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
                                                 {item.challenge}
                                             </p>
                                         </div>
 
                                         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-                                            <p className="font-code text-xs uppercase tracking-[0.25em] text-[var(--muted)]">
-                                                Solution
-                                            </p>
+                                            <Label className="tracking-[0.25em]">Solution</Label>
                                             <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
                                                 {item.solution}
                                             </p>
@@ -60,9 +53,7 @@ export default function CaseStudies() {
 
                                         <div className="rainbow-border rounded-2xl">
                                             <div className="relative rounded-2xl bg-[var(--surface)] p-4">
-                                                <p className="font-code text-xs uppercase tracking-[0.25em] text-[var(--muted)]">
-                                                    Result
-                                                </p>
+                                                <Label className="tracking-[0.25em]">Result</Label>
                                                 <p className="mt-2 text-sm font-semibold leading-7 text-[var(--text)]">
                                                     {item.result}
                                                 </p>
@@ -84,8 +75,7 @@ export default function CaseStudies() {
                                     </div>
                                 </GlassCard>
                             </div>
-                        );
-                    })}
+                    ))}
                 </div>
             </Container>
         </section>
