@@ -68,7 +68,7 @@ export default function ContactPage() {
                                 Send me a message
                             </h2>
 
-                            <ContactForm />
+                            <ContactForm canSendEmail={Boolean(process.env.RESEND_API_KEY)} />
                         </RainbowPanel>
 
                         <aside className="grid content-start gap-5 [&>*]:min-w-0" data-gsap-stagger>
