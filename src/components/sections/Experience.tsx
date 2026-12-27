@@ -2,11 +2,13 @@ import { BriefcaseBusiness, CalendarDays, CheckCircle2, MapPin } from "lucide-re
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
+import Card from "@/components/ui/Card";
 import Chip from "@/components/ui/Chip";
 import IconBox from "@/components/ui/IconBox";
 import InfoRow from "@/components/ui/InfoRow";
 import Label from "@/components/ui/Label";
 import StatusBadge from "@/components/ui/StatusBadge";
+import { cv } from "@/data/cv";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
@@ -16,8 +18,8 @@ export default function Experience() {
                 <div data-gsap-reveal>
                     <SectionHeading
                         eyebrow="Experience"
-                        title="Where I am building right now."
-                        description="Real product experience on a live platform — supporting users, solving problems, and shipping full stack solutions."
+                        title="Where I work now, and how I got here."
+                        description="From data entry to full stack development: every role since 2022, starting with the current one."
                     />
                 </div>
 
@@ -107,6 +109,29 @@ export default function Experience() {
                                 </div>
                             </div>
                         </div>
+                    ))}
+                </div>
+                {/* Earlier roles come from the CV, so both always say the same */}
+                <h3 className="mt-14 text-center font-heading text-2xl font-black text-[var(--text)]">Before that</h3>
+
+                <div className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2" data-gsap-stagger>
+                    {cv.experience.slice(1).map((job) => (
+                        <Card key={job.period} data-gsap-item>
+                            <p className="font-code text-xs text-[var(--muted)]">{job.period}</p>
+                            <h4 className="mt-3 font-heading text-lg font-bold text-[var(--text)]">{job.role}</h4>
+                            <p className="mt-1 text-sm text-[var(--muted)]">
+                                <span className="rainbow-text font-bold">{job.company}</span> · {job.location}
+                            </p>
+
+                            <ul className="mt-5 grid gap-3">
+                                {job.highlights.map((item) => (
+                                    <li key={item} className="flex items-start gap-3">
+                                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />
+                                        <span className="text-sm leading-7 text-[var(--muted)]">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </Card>
                     ))}
                 </div>
             </Container>
