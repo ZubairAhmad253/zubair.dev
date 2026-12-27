@@ -29,6 +29,13 @@ npm run lint
 > If styles look stale in development (for example all hero slides visible at once), stop the dev
 > server, delete the `.next` folder and start it again.
 
+## Contact form
+
+The form sends email directly through [Resend](https://resend.com) when `RESEND_API_KEY` is set
+(Vercel → Settings → Environment Variables, then redeploy). Without the key, "Send via Email" opens Gmail
+with the message filled in. Optional: `CONTACT_FROM`, e.g. `Portfolio <hello@yourdomain.com>`, once a domain
+is verified in Resend.
+
 ## Pages
 
 | Route | Content |

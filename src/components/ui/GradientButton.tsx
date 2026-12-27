@@ -12,6 +12,11 @@ type GradientButtonProps = {
     magnetic?: boolean;
     /** Save the linked file (e.g. the CV PDF) instead of opening it */
     download?: boolean;
+    /** Without href it is a real <button>; these props apply to it */
+    type?: "button" | "submit";
+    value?: string;
+    disabled?: boolean;
+    onClick?: () => void;
 };
 
 export default function GradientButton({
@@ -22,6 +27,10 @@ export default function GradientButton({
     icon = true,
     magnetic = false,
     download = false,
+    type = "button",
+    value,
+    disabled,
+    onClick,
 }: GradientButtonProps) {
     const magnet = magnetic ? { "data-magnetic": "" } : {};
 
@@ -59,8 +68,11 @@ export default function GradientButton({
     if (!href) {
         return (
             <button
-                type="button"
-                className={classes}
+                type={type}
+                value={value}
+                disabled={disabled}
+                onClick={onClick}
+                className={cn(classes, "disabled:pointer-events-none disabled:opacity-60")}
                 {...magnet}
             >
                 {content}
