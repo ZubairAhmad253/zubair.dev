@@ -15,7 +15,7 @@ export default function CaseStudies() {
                 <div data-gsap-reveal>
                     <SectionHeading
                         eyebrow="Case Studies"
-                        title="I don’t just build pages — I solve frontend problems."
+                        title="I don’t just build pages — I solve real problems."
                         description="Each project is treated like a product experience: clear goal, strong visual direction, responsive structure, and polished interaction."
                     />
                 </div>

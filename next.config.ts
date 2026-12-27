@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
     // Serve AVIF where supported, WebP otherwise
     formats: ["image/avif", "image/webp"],
   },
+  // Case studies that were replaced by real projects
+  async redirects() {
+    return ["premium-portfolio-experience", "saas-landing-page-ui", "business-website-redesign"].map((slug) => ({
+      source: `/case-studies/${slug}`,
+      destination: "/projects#case-studies",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
