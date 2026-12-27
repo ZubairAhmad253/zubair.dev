@@ -62,7 +62,7 @@ export default function ContactPage() {
             <section className="pb-16 sm:pb-24">
                 <Container>
                     <div className="mx-auto grid max-w-6xl gap-8 [&>*]:min-w-0 lg:grid-cols-[1.3fr_0.7fr]">
-                        <RainbowPanel data-gsap-reveal>
+                        <RainbowPanel id="message" data-gsap-reveal className="scroll-mt-28">
                             <Label>Project inquiry</Label>
                             <h2 className="mt-2 mb-7 font-heading text-2xl font-black text-[var(--text)]">
                                 Send me a message
