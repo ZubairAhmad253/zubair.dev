@@ -11,33 +11,21 @@ import {
     ChevronRight,
     Code2,
     FolderOpen,
-    Mail,
     MapPin,
     UserRound,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
 import { onSplashDone } from "@/lib/splash";
 import { projects } from "@/data/projects";
-import { cn } from "@/lib/utils";
+import { socials } from "@/data/socials";
+import { cn, shortTitle, twoDigits } from "@/lib/utils";
 
 const SLIDE_MS = 7000;
 
 const techStack = ["React", "Next.js", "Node.js", "Express.js", "Python"];
 const experienceTech = ["Node.js", "Express.js", "Python", "React", "Next.js"];
-
-const socials = [
-    { label: "GitHub", href: "https://github.com/ZubairAhmad253", icon: FaGithub },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/zubair-ahmad-120294201/", icon: FaLinkedin },
-    {
-        label: "Email",
-        href: "https://mail.google.com/mail/?view=cm&fs=1&to=zubair.ahmad.mail49@gmail.com&su=Website%20Project%20Inquiry",
-        icon: Mail,
-    },
-    { label: "WhatsApp", href: "https://wa.me/97470261822", icon: FaWhatsapp },
-];
 
 const slides = [
     { key: "intro", label: "About me", icon: UserRound },
@@ -275,8 +263,8 @@ export default function Hero() {
                             <div className="relative flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-3.5 sm:px-8">
                                 <div className="flex min-w-0 items-center gap-3">
                                     <span className="font-code text-sm font-bold tabular-nums text-[var(--text)]">
-                                        {String(active + 1).padStart(2, "0")}
-                                        <span className="font-normal text-[var(--muted)]"> / {String(slides.length).padStart(2, "0")}</span>
+                                        {twoDigits(active + 1)}
+                                        <span className="font-normal text-[var(--muted)]"> / {twoDigits(slides.length)}</span>
                                     </span>
                                     <span className="h-4 w-px bg-[var(--border-strong)]" />
                                     <span className="truncate font-code text-[11px] uppercase tracking-[0.25em] text-[var(--muted)]">
@@ -517,7 +505,7 @@ export default function Hero() {
 
                                 <div className={tagsClass}>
                                     {showcase.map((project) => (
-                                        <Tag key={project.slug}>{project.title.split(" — ")[0]}</Tag>
+                                        <Tag key={project.slug}>{shortTitle(project.title)}</Tag>
                                     ))}
                                 </div>
                             </div>
@@ -546,7 +534,7 @@ export default function Hero() {
                                             />
                                         </div>
                                         <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-code text-[10px] text-white backdrop-blur-xl">
-                                            {project.title.split(" — ")[0]}
+                                            {shortTitle(project.title)}
                                         </span>
                                     </Link>
                                 ))}

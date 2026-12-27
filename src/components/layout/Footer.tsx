@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import Container from "@/components/ui/Container";
 import GradientButton from "@/components/ui/GradientButton";
+import { socials } from "@/data/socials";
+import { gmailLink, whatsappLink } from "@/lib/site";
 
 const footerLinks = [
     { label: "Home", href: "/" },
@@ -21,29 +22,6 @@ const services = [
     "SaaS Landing Pages",
     "Frontend Animation",
     "Website Redesign",
-];
-
-const socials = [
-    {
-        label: "GitHub",
-        href: "https://github.com/ZubairAhmad253",
-        icon: FaGithub,
-    },
-    {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/zubair-ahmad-120294201/",
-        icon: FaLinkedin,
-    },
-    {
-        label: "Email",
-        href: "https://mail.google.com/mail/?view=cm&fs=1&to=zubair.ahmad.mail49@gmail.com&su=Website%20Project%20Inquiry",
-        icon: Mail,
-    },
-    {
-        label: "WhatsApp",
-        href: "https://wa.me/97470261822",
-        icon: FaWhatsapp,
-    },
 ];
 
 export default function Footer() {
@@ -140,7 +118,7 @@ export default function Footer() {
 
                         <div className="mt-5 flex flex-col gap-3">
                             <GradientButton
-                                href="https://mail.google.com/mail/?view=cm&fs=1&to=zubair.ahmad.mail49@gmail.com&su=Website%20Project%20Inquiry"
+                                href={gmailLink()}
                                 icon={false}
                                 className="w-full"
                             >
@@ -149,7 +127,7 @@ export default function Footer() {
                             </GradientButton>
 
                             <GradientButton
-                                href="https://wa.me/97470261822"
+                                href={whatsappLink()}
                                 variant="secondary"
                                 icon={false}
                                 className="w-full"

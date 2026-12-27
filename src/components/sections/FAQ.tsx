@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
+import { twoDigits } from "@/lib/utils";
 
 const faqs = [
     {
@@ -65,7 +66,7 @@ export default function FAQ() {
                                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
                                     <span className="flex items-center gap-4">
                                         <span className="font-code text-xs text-[var(--muted)]">
-                                            0{index + 1}
+                                            {twoDigits(index + 1)}
                                         </span>
                                         <span className="font-heading text-base font-bold text-[var(--text)] sm:text-lg">
                                             {faq.question}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/site";
+import { gmailLink, pageMeta, site, whatsappLink } from "@/lib/site";
 import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import PageShell from "@/components/layout/PageShell";
@@ -19,26 +19,26 @@ const channels = [
     {
         icon: Mail,
         label: "Email",
-        value: "zubair.ahmad.mail49@gmail.com",
-        href: "https://mail.google.com/mail/?view=cm&fs=1&to=zubair.ahmad.mail49@gmail.com&su=Website%20Project%20Inquiry",
+        value: site.email,
+        href: gmailLink(),
     },
     {
         icon: MessageCircle,
         label: "WhatsApp",
-        value: "+974 7026 1822",
-        href: "https://wa.me/97470261822",
+        value: site.phone.label,
+        href: whatsappLink(),
     },
     {
         icon: FaLinkedin,
         label: "LinkedIn",
         value: "Zubair Ahmad",
-        href: "https://www.linkedin.com/in/zubair-ahmad-120294201/",
+        href: site.socials.linkedin,
     },
     {
         icon: FaGithub,
         label: "GitHub",
         value: "ZubairAhmad253",
-        href: "https://github.com/ZubairAhmad253",
+        href: site.socials.github,
     },
 ];
 

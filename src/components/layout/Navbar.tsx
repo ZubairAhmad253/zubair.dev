@@ -14,11 +14,11 @@ import {
     UserRound,
     X,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "@/components/ui/Container";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import GradientButton from "@/components/ui/GradientButton";
+import { socials } from "@/data/socials";
 
 const navLinks = [
     { label: "Home", href: "/", icon: House },
@@ -37,11 +37,8 @@ function isActive(pathname: string, href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const socials = [
-    { label: "GitHub", href: "https://github.com/ZubairAhmad253", icon: FaGithub },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/zubair-ahmad-120294201/", icon: FaLinkedin },
-    { label: "WhatsApp", href: "https://wa.me/97470261822", icon: FaWhatsapp },
-];
+// Email already has its own place in the menu (Contact)
+const menuSocials = socials.filter((social) => social.label !== "Email");
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -225,7 +222,7 @@ export default function Navbar() {
 
                             <div className="mt-2 flex items-center justify-between gap-3 border-t border-[var(--border)] px-1 pt-3">
                                 <div className="flex gap-2">
-                                    {socials.map((social) => {
+                                    {menuSocials.map((social) => {
                                         const Icon = social.icon;
 
                                         return (

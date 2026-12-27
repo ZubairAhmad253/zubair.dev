@@ -5,6 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import GradientButton from "@/components/ui/GradientButton";
 import ImageReveal from "@/components/ui/ImageReveal";
 import { projects } from "@/data/projects";
+import { shortTitle } from "@/lib/utils";
 
 type FeaturedProjectsProps = {
     /** Number of projects to highlight */
@@ -52,7 +53,7 @@ export default function FeaturedProjects({ limit = 3 }: FeaturedProjectsProps) {
                             <div className="flex flex-1 items-end justify-between gap-4 px-3 pb-3 pt-5">
                                 <div className="min-w-0">
                                     <h3 className="font-heading text-lg font-bold text-[var(--text)]">
-                                        {project.title.split(" — ")[0]}
+                                        {shortTitle(project.title)}
                                     </h3>
                                     <div className="mt-3 flex flex-wrap gap-1.5">
                                         {project.tech.slice(0, 4).map((tech) => (

@@ -3,9 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { services } from "@/data/services";
-
-const EMAIL = "zubair.ahmad.mail49@gmail.com";
-const WHATSAPP = "97470261822";
+import { gmailLink, whatsappLink } from "@/lib/site";
 
 const projectTypes = [...services.map((service) => service.title), "Full Stack Web App", "Something else"];
 const budgets = ["Not sure yet", "Under $500", "$500 – $1,500", "$1,500 – $3,000", "$3,000+"];
@@ -40,12 +38,8 @@ export default function ContactForm() {
 
         const url =
             channel === "email"
-                ? `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(
-                    `Project Inquiry — ${type} — ${name}`
-                )}&body=${encodeURIComponent(body)}`
-                : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-                    `Hi Zubair! I have a project inquiry.\n\n${body}`
-                )}`;
+                ? gmailLink(`Project Inquiry — ${type} — ${name}`, body)
+                : whatsappLink(`Hi Zubair! I have a project inquiry.\n\n${body}`);
 
         window.open(url, "_blank", "noopener,noreferrer");
         setSent(channel);
