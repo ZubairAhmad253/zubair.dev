@@ -69,6 +69,32 @@ export const projects: ProjectData[] = [
     liveUrl: "https://badrgo.com/qa/",
   },
   {
+    slug: "bangash-real-estate",
+    title: "Bangash Real Estate — Property Website & Admin Panel",
+    category: "Real Estate / Full Stack",
+    image: "/images/projects/bangash-real-estate.webp",
+    description:
+      "The official website of Bangash Real Estate & Builders in Rawalpindi and Islamabad — houses, flats and plots for sale and rent, construction services, and a custom admin panel to manage it all.",
+    problem:
+      "A property agency needed listings that are easy to find and search, and a way for its own team to update them every day without a developer.",
+    solution:
+      "Built a fast static site with Astro and a private admin panel backed by Supabase. The team adds properties, photos and videos, and the website rebuilds itself with the new content.",
+    overview:
+      "Bangash Real Estate & Builders sells and rents houses, flats and plots, and builds homes for clients. Visitors can search by type and area, open detailed property pages, read local buying guides and ask about any listing on WhatsApp in one tap. Behind the site, an admin panel handles properties, leads, construction projects, reviews and settings, with separate roles for the owner and editors.",
+    features: [
+      "Property search by buy / rent, type and location",
+      "Detail pages with photos, videos and WhatsApp enquiry",
+      "Admin panel for properties, leads, projects and reviews",
+      "User roles: super admin and editor",
+      "Automatic rebuild when content changes",
+      "Area, city and service landing pages for local SEO",
+      "Property guides and a marla calculator",
+      "Contact form that saves leads and sends an email",
+    ],
+    tech: ["Astro", "TypeScript", "Preact", "Supabase", "Vercel"],
+    liveUrl: "https://www.bangashrealestate.com",
+  },
+  {
     slug: "bloom-cypher",
     title: "Bloom Cypher — IT Services & Training Platform",
     category: "IT Services / EdTech",

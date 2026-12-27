@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { getProject } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
 
 // Content for the /cv page and the downloadable PDF (public/Zubair-Ahmad-CV.pdf).
 // After editing, regenerate the PDF with `npm run cv:pdf` (dev server must be running).
@@ -57,7 +57,7 @@ export const cv = {
 
   stats: [
     { value: "4+", label: "Years of experience" },
-    { value: "10", label: "Live projects" },
+    { value: String(projects.length), label: "Live projects" },
     { value: "5", label: "Roles held" },
   ],
 
@@ -149,6 +149,13 @@ export const cv = {
   ] as CvJob[],
 
   projects: [
+    {
+      slug: "bangash-real-estate",
+      name: "Bangash Real Estate — Property Website & Admin Panel",
+      description: "Property site for a Rawalpindi / Islamabad agency with listing search, WhatsApp enquiries, local SEO pages and a Supabase admin panel with user roles.",
+      tech: ["Astro", "TypeScript", "Preact", "Supabase"],
+      links: projectLinks("bangash-real-estate"),
+    },
     {
       slug: "kitwise-resume",
       name: "Kitwise Resume — Free Online Resume Builder",
