@@ -401,6 +401,147 @@ section {
   }
 }
 
+/* Navbar and mobile menu */
+.nav-enter {
+  animation:
+    enter 0.55s ease-out backwards,
+    rainbowMove 7s ease infinite;
+}
+
+.menu-panel {
+  --s: 0.98;
+  animation: enter 0.22s ease-out both;
+}
+
+.menu-backdrop {
+  --y: 0px;
+  animation: enter 0.2s ease-out both;
+}
+
+:is(.menu-panel, .menu-backdrop)[data-closing] {
+  animation: leave 0.2s ease-in both;
+  pointer-events: none;
+}
+
+/* Shared: each element sets its own start with --y (move), --s (scale), --r (tilt) and --d (delay) */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--y, -16px)) scale(var(--s, 1)) rotateX(var(--r, 0deg));
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(var(--y, -16px)) scale(var(--s, 1));
+  }
+}
+
+/* Splash screen */
+.splash-curtain {
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+[data-exiting] .splash-curtain {
+  transform: translateY(var(--to));
+}
+
+.splash-content {
+  transition: 0.35s ease-in;
+  transition-property: opacity, transform, filter;
+}
+
+[data-exiting] .splash-content {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+}
+
+.splash-seam {
+  opacity: 0;
+}
+
+[data-exiting] .splash-seam {
+  animation:
+    splashSeam 0.7s ease-out both,
+    rainbowMove 7s ease infinite;
+}
+
+.splash-glow {
+  opacity: 0.55;
+  --y: 0px;
+  --s: 0.6;
+  animation:
+    enter 1.2s ease-out both,
+    rainbowMove 7s ease infinite;
+}
+
+.splash-logo {
+  border-radius: 28%;
+  animation:
+    splashLogo 1s ease-out both,
+    rainbowMove 7s ease infinite;
+}
+
+.splash-letter {
+  animation: enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both;
+}
+
+.splash-ring {
+  --y: 0px;
+  animation:
+    enter 0.4s ease-out 0.6s backwards,
+    splashSpin 3s linear infinite;
+}
+
+.splash-role {
+  letter-spacing: 0.35em;
+  animation: splashRole 0.7s ease-out 0.9s both;
+}
+
+.splash-fade {
+  animation: enter 0.5s ease-out var(--d) both;
+}
+
+@keyframes splashSeam {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  0% {
+    transform: scaleX(0);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes splashLogo {
+  0% {
+    opacity: 0;
+    border-radius: 50%;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  50% {
+    border-radius: 38%;
+    transform: rotate(8deg) scale(1.12);
+  }
+}
+
+@keyframes splashSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes splashRole {
+  from {
+    opacity: 0;
+    letter-spacing: 0.6em;
+  }
+}
+
 /* Hero slider progress */
 @keyframes heroProgress {
   from {

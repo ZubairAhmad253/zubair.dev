@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import GSAPProvider from "@/components/providers/GSAPProvider";
-import MotionProvider from "@/components/providers/MotionProvider";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import ParallaxBackground from "@/components/ui/ParallaxBackground";
 import { installPromptScript } from "@/lib/installPrompt";
@@ -98,7 +97,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: splashSeenScript }} />
         <script dangerouslySetInnerHTML={{ __html: installPromptScript }} />
         <ThemeProvider>
-          <MotionProvider>
             <SmoothScrollProvider>
               <GSAPProvider>
                 <div className="site-background" />
@@ -106,7 +104,6 @@ export default function RootLayout({
                 {children}
               </GSAPProvider>
             </SmoothScrollProvider>
-          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
